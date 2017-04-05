@@ -67,7 +67,7 @@ mv rna_seq/"$SRR"_1.fastq > rna_seq/Mus_musculus_1.fq
 mv rna_seq/"$SRR"_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
-### Prepare the sample cheat file describing ran seq data
+### Prepare the sample sheet file describing ran seq data
 
 This file is composed of 10 tabulated delimited columns:
 
@@ -92,6 +92,10 @@ An example:
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|UP	|yes	| -	|yes
+
+
+
+You can copy it or get it from [here](data/sample_sheet.tsv)
 
 ### Prepare directory with family alignments and a directory with species-sequence link files
 
@@ -127,7 +131,10 @@ Squirrel	|43179	|Ictidomys_tridecemlineatus	|ENSSTOP0
 We voluntary discard mouse.
 
 
+
 #### Use API to retrieve Family
+
+the script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl)
 
 ```
 # To get given families
@@ -175,13 +182,32 @@ We get Ensembl species tree and we keep only previous species.
 
 ```
 
+The species tree is available [here](data/species.nw) or you can run following lines to build it.
+
 ```
 cd $DATA_DIR
 echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis_catus),Myotis_lucifugus),(Ovis_aries,Sus_scrofa)),(((Homo_sapiens,Callithrix_jacchus),Otolemur_garnettii),(((Mus_musculus,Ictidomys_tridecemlineatus),Cavia_porcellus),Oryctolagus_cuniculus))));" > species.tree
 ```
 
 
-## 
+##  Run Amalgam
+
+### First check input
+
+```
+export W_DIR=$ROOT_DIR/w_dir
+export OUT_DIR=$ROOT_DIR/output_dir
+mkdir -p $W_DIR $OUT_DIR
+cd $ W_DIR
+amalgam_app.byte --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5  --just-parse-input true
+```
+
+### Run all
+```
+amalgam_app.bytes --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5 --mpast 50 --debug true --refineali true
+```
+
+
 
 
 
