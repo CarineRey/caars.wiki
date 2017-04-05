@@ -67,6 +67,10 @@ mv rna_seq/"$SRR"_1.fastq > rna_seq/Mus_musculus_1.fq
 mv rna_seq/"$SRR"_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
+
+Or you can simply get it from [here](data/rna_seq.tar.gz) and put it in $DATA_DIR after decompress it
+
+
 ### Prepare the sample sheet file describing ran seq data
 
 This file is composed of 10 tabulated delimited columns:
@@ -95,7 +99,7 @@ AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/root/directory/data/rna_seq
 
 
 
-You can copy it or get it from [here](data/sample_sheet.tsv)
+You can copy it or get it from [here](data/sample_sheet.tsv) and put it in $DATA_DIR
 
 ### Prepare directory with family alignments and a directory with species-sequence link files
 
@@ -204,7 +208,7 @@ amalgam_app.byte --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_D
 
 ### Run all
 ```
-amalgam_app.bytes --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5 --mpast 50 --debug true --refineali true
+amalgam_app.bytes --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5 --mpast 50  --refineali true
 ```
 
 
