@@ -7,17 +7,20 @@ To avoid to install all Amalgam dependencies, we will use the amalgam docker con
 
 If you have not docker on your machine, get it here [https://docs.docker.com/engine/installation/#/install-docker-engine](https://docs.docker.com/engine/installation/#/install-docker-engine).
 
+If you want to install Amalgam and its dependencies, see INSTALL.md. 
+
 
 ## Docker starting
 
 We will use the variable $ROOT_DIR as the directory share by your machine and the docker
 
 ``` sh
-export ROOT_DIR=/root/directory
+cd /root/directory
+export ROOT_DIR=$PWD
 
 # start the docker
-docker run -t -i -v $ROOT_DIR:$ROOT_DIR carinerey/amalgam
-export ROOT_DIR=/root/directory
+docker run -t -i -e ROOT_DIR=$ROOT_DIR -v $ROOT_DIR:$ROOT_DIR carinerey/amalgam
+
 ```
 
 
@@ -37,23 +40,27 @@ amalgam needs in input:
 We will use paired-end data from Mus musculus kidney [(Fushan AA et al., "Gene expression defines natural changes in mammalian lifespan.", Aging Cell, 2015 Feb 9;14(3):352-65)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)
 
 * SRR636918
+* (SRR636917)
+* (SRR636916)
 
 #### Download SRA archive in a directory named rna_seq
 
 use fastq-dump [https://edwards.sdsu.edu/research/fastq-dump/](https://edwards.sdsu.edu/research/fastq-dump/) from sra-toolkit to easily download data from ncbi.
-export DATA_DIR=$ROOT_DIR/data/
 
 ``` sh
+export DATA_DIR=$ROOT_DIR/data/
+
+mkdir -p $DATA_DIR
 # download data
 cd $DATA_DIR
 mkdir -p rna_seq
 SRR=SRR636918
 
 #All archive 
-fastq-dump --split-files -O rna_seq2  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 
 #A subset
-fastq-dump --split-files -O rna_seq2  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -N 1000000 -X 2000000 $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -N 100000 -X 200000 $SRR
 
 ```
 2 files will be created for each archive
@@ -63,8 +70,8 @@ fastq-dump --split-files -O rna_seq2  --defline-seq  "@\$ac_\$si/\$ri" --defline
 
 ``` sh
 SRR="SRR636918"
-mv rna_seq/"$SRR"_1.fastq > rna_seq/Mus_musculus_1.fq
-mv rna_seq/"$SRR"_2.fastq > rna_seq/Mus_musculus_2.fq
+mv rna_seq/"$SRR"_1.fastq  rna_seq/Mus_musculus_1.fq
+mv rna_seq/"$SRR"_2.fastq  rna_seq/Mus_musculus_2.fq
 ```
 
 
@@ -95,7 +102,7 @@ An example:
 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|UP	|yes	| -	|yes
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
 
 
@@ -105,12 +112,37 @@ You can copy it or get it from [here](data/sample_sheet.tsv) and put it in $DATA
 
 We will use gene families form the Ensembl Compara dataset.
 
+We will put all script in a directory called script
+
+``` sh
+export SCRIPTS_DIR=$ROOT_DIR/scripts/
+mkdir -p $SCRIPTS_DIR
+```
+
 
 #### Install Ensembl API
 
+[http://www.ensembl.org/info/docs/api/api_git.html](http://www.ensembl.org/info/docs/api/api_git.html)
+
 ```
-http://www.ensembl.org/info/docs/api/api_git.html
+
+cd $SCRIPTS_DIR
+mkdir -p  api_ensembl 
+cd api_ensembl
+mkdir -p src
+cd src
+git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
+git clone https://github.com/Ensembl/ensembl-compara.git
+git clone https://github.com/Ensembl/ensembl.git
+
+
+PERL5LIB=${PERL5LIB}:${PWD}/bioperl-live
+PERL5LIB=${PERL5LIB}:${PWD}/ensembl-compara/modules
+PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
+
+apt-get install libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
 ```
+
 
 #### Species choices:
 In this tutorial, we will use a subset of gene families from Ensembl for 13 mammals:
@@ -140,14 +172,16 @@ We voluntary discard mouse.
 
 the script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl)
 
+
 ```
 # To get given families
+cd $DATA_DIR
 
-perl Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00870000136551,ENSGT00870000136549,ENSGT00870000136537,ENSGT00870000136536  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
+perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136551,ENSGT00870000136549  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
 
 # To get all families
 
-perl Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
+perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
 ```
 
 ### Prepare the species tree file
@@ -196,22 +230,96 @@ echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis
 
 ##  Run Amalgam
 
-### First check input
+### Basic usage
 
+#### First check input
 ```
-export W_DIR=$ROOT_DIR/w_dir
+export W_DIR=$ROOT_DIR/working_dir
 export OUT_DIR=$ROOT_DIR/output_dir
 mkdir -p $W_DIR $OUT_DIR
-cd $ W_DIR
-amalgam_app.byte --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5  --just-parse-input true
+cd $W_DIR
+amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5  --just-parse-input
+```
+#### Run all
+```
+amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
-### Run all
+
+
+### Custum Usage
+
+#### I want to integrate my draft transcriptome withtout RNA-seq data
+
+You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
+
+
+#### Change the sample sheet by 
+id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+---|---|---|---|---|---|---|---|---|---
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /root/directory/data/draft_transcriptomes.fa	|no
+
+Warning, Sequences must be CDSs. UTR will not be trim.
+
+# You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome.tsv) and put it in $DATA_DIR
+
+### Run Amalgam
+
 ```
-amalgam_app.bytes --amalgam_app.byte  --outdir $OUTPUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species_tree.nw --alignment-dir $DATA_DIR/gene_fams/ --seq2sp-dir $DATA_DIR/sp2seq_links/ --np 2 --memory 5 --mpast 50  --refineali true
+amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
+```
+
+#### I want to integrate my draft transcriptome and RNA-seq data
+
+You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
+
+#### Change the sample sheet by 
+id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+---|---|---|---|---|---|---|---|---|---
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /root/directory/data/draft_transcriptomes.fa	|no
+
+Warning, Sequences must be CDSs. UTR will not be trim.
+
+You can copy it or get it from [here](data/sample_sheet.with_draft_transcriptome.tsv) and put it in $DATA_DIR
+
+### Run Amalgam
+
+```
+amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
 
+#### I do not want to build a draft transcriptome but just use the assisted assembler for few families
 
+#### Change the sample sheet by 
+id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+---|---|---|---|---|---|---|---|---|---
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
+
+Warning, Sequences must be CDSs. UTR will not be trim.
+
+You can copy it or get it from [here](data/sample_sheet.only_assisted.tsv) and put it in $DATA_DIR
+
+### Run Amalgam
+
+```
+amalgam_app.byte --outdir $OUT_DIR/"only_assisted" --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
+```
+
+
+#### I want to refine my MSA
+
+#### Change the sample sheet by 
+id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+---|---|---|---|---|---|---|---|---|---
+
+
+You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it in $DATA_DIR
+
+### Run Amalgam
+
+```
+amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
+```
 
 
