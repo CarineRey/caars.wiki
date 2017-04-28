@@ -308,11 +308,9 @@ amalgam_app.byte --outdir $OUT_DIR/"only_assisted" --sample-sheet $DATA_DIR/samp
 
 #### I want to refine my MSA
 
-(NOT OK)
 #### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AHS	|Homo_sapiens	|Homo_sapiens	|-	|-|-	|-	|yes	| path_empty_file	|no
 
 You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it in $DATA_DIR
 
