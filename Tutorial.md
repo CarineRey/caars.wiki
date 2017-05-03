@@ -321,3 +321,10 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 ```
 
 
+# TODO
+
+use:
+
+```
+docker run --log-driver=none -e WD=$PWD -v $PWD/example/data/:"$PWD/example/data" --rm -i carinerey/amalgam:latest bash -c 'cd $WD && ls $WD/example/* && echo $WD'
+```
