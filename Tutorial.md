@@ -61,9 +61,10 @@ use fastq-dump [https://edwards.sdsu.edu/research/fastq-dump/](https://edwards.s
 
 To install sratoolkit:
 ``` sh
-cd /opt/
+mkdir -p $HOME/bin
+cd $HOME/bin
 wget "http://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.8.2/sratoolkit.2.8.2-ubuntu64.tar.gz" && tar zxf sratoolkit.2.8.2-ubuntu64.tar.gz && rm sratoolkit.2.8.2-ubuntu64.tar.gz
-export PATH=/opt/sratoolkit.2.8.2-ubuntu64/bin/:$PATH
+export PATH=$HOME/bin/sratoolkit.2.8.2-ubuntu64/bin/:$PATH
 ```
 
 To download data:
@@ -151,7 +152,7 @@ mkdir -p $SCRIPTS_DIR
 
 ```
 
-cd $SCRIPTS_DIR
+cd $HOME/bin
 mkdir -p  api_ensembl 
 cd api_ensembl
 mkdir -p src
