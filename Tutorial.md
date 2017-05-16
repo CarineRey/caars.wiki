@@ -12,16 +12,25 @@ If you want to install Amalgam and its dependencies, see INSTALL.md.
 
 ## Docker starting
 
-We will use the variable $ROOT_DIR as the directory share by your machine and the docker
+We will use the variable $SHARED_DIR as the directory share by your machine and the docker
 
 ``` sh
-cd /root/directory
-export ROOT_DIR=$PWD
+cd /shared/directory
+export SHARED_DIR_DIR=$PWD
 
 # start the docker
-docker run -t -i -e ROOT_DIR=$ROOT_DIR -v $ROOT_DIR:$ROOT_DIR carinerey/amalgam
+docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e W_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash
 
 ```
+
+You **must** use:
+ *  ``` -v $SHARED_DIR:$SHARED_DIR  ``` to share your working directory between your computer and the virtual environment in the docker container.
+Indeed, amalgam builds links with absolute path which will be break if you don't use the same directory tree.
+
+ * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container.
+ * ``` -e W_DIR=$SHARED_DIR ``` to set the working directory as the shared directory in the docker container.
+
+amalgam will be call directly in the docker container terminal.
 
 
 ## Data acquisition
@@ -43,12 +52,14 @@ We will use paired-end data from Mus musculus kidney [(Fushan AA et al., "Gene e
 * (SRR636917)
 * (SRR636916)
 
+To reproduce the same analyses as in the paper, use the tree archives.
+
 #### Download SRA archive in a directory named rna_seq
 
 use fastq-dump [https://edwards.sdsu.edu/research/fastq-dump/](https://edwards.sdsu.edu/research/fastq-dump/) from sra-toolkit to easily download data from ncbi.
 
 ``` sh
-export DATA_DIR=$ROOT_DIR/data/
+export DATA_DIR=$W_DIR/data/
 
 mkdir -p $DATA_DIR
 # download data
@@ -72,6 +83,10 @@ fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-
 SRR="SRR636918"
 mv rna_seq/"$SRR"_1.fastq  rna_seq/Mus_musculus_1.fq
 mv rna_seq/"$SRR"_2.fastq  rna_seq/Mus_musculus_2.fq
+
+# or if you want to use several archives:
+cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
+cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
 
@@ -115,7 +130,7 @@ We will use gene families form the Ensembl Compara dataset.
 We will put all script in a directory called script
 
 ``` sh
-export SCRIPTS_DIR=$ROOT_DIR/scripts/
+export SCRIPTS_DIR=$W_DIR/scripts/
 mkdir -p $SCRIPTS_DIR
 ```
 
@@ -179,7 +194,7 @@ cd $DATA_DIR
 
 perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136551,ENSGT00870000136549  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
 
-# To get all families
+# To get all families as in the paper
 
 perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
 ```
@@ -234,18 +249,16 @@ echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis
 
 #### First check input
 ```
-export W_DIR=$ROOT_DIR/working_dir
-export OUT_DIR=$ROOT_DIR/output_dir
-mkdir -p $W_DIR $OUT_DIR
-cd $W_DIR
+export RUN_DIR=$W_DIR/working_dir
+export OUT_DIR=$W_DIR/output_dir
+mkdir -p $RUN_DIR $OUT_DIR
+cd $RUN_DIR
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5  --just-parse-input
 ```
 #### Run all
 ```
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
-
-
 
 ### Custum Usage
 
