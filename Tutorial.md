@@ -134,6 +134,11 @@ AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/shared/directory/data/rna_s
 
 You can copy it or get it from [here](data/sample_sheet.tsv) and put it in $DATA_DIR
 
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.tsv
+```
+
 ### Prepare directory with family alignments and a directory with species-sequence link files
 
 We will use gene families form the Ensembl Compara dataset.
@@ -199,6 +204,10 @@ We voluntary discarded mouse.
 
 The script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl).
 
+``` sh
+cd $SCRIPTS_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/scripts/Get_gene_family_compara.ok.pl
+```
 
 ```sh
 # To get given families
@@ -247,7 +256,13 @@ We get Ensembl species tree and we keep only previous species.
 
 ```
 
-The species tree is available [here](data/species.nw) or you can run following lines to build it.
+The species tree is available [here](data/species.nw)
+
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/species.nw
+```
+or you can run following lines to build it.
 
 ```sh
 cd $DATA_DIR
@@ -299,8 +314,12 @@ In the ```--outdir``` you will find 5 directories:
 
 #### I want to integrate my draft transcriptome withtout RNA-seq data
 
-You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
+You can get a draft transcriptome [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
 
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/draft_transcriptomes.fa
+```
 
 #### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
@@ -310,6 +329,11 @@ AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /shared/direc
 Warning, draft_transcriptomes.fa sequences must be CDSs. UTR will not be trim.
 
 You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome.tsv) and put it in $DATA_DIR
+
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_draft_transcriptome.tsv
+```
 
 ### Run Amalgam
 
@@ -330,6 +354,12 @@ Warning, draft_transcriptomes.fa sequences must be CDSs. UTR will not be trim.
 
 You can copy it or get it from [here](data/sample_sheet.with_draft_transcriptome.tsv) and put it in $DATA_DIR
 
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.with_draft_transcriptome.tsv
+```
+
+
 ### Run Amalgam
 
 ```
@@ -347,6 +377,11 @@ AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_
 
 You can copy it or get it from [here](data/sample_sheet.only_assisted.tsv) and put it in $DATA_DIR
 
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_assisted.tsv
+```
+
 ### Run Amalgam
 
 ```
@@ -361,6 +396,11 @@ id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|
 ---|---|---|---|---|---|---|---|---|---
 
 You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it in $DATA_DIR
+
+``` sh
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornaseq.tsv
+```
 
 ### Run Amalgam
 
