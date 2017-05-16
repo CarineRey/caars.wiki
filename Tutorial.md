@@ -16,7 +16,7 @@ We will use the variable $SHARED_DIR as the directory share by your machine and 
 
 ``` sh
 cd /shared/directory
-export SHARED_DIR_DIR=$PWD
+export SHARED_DIR=$PWD
 
 # start the docker
 docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e W_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash
@@ -27,7 +27,7 @@ You **must** use:
  *  ``` -v $SHARED_DIR:$SHARED_DIR  ``` to share your working directory between your computer and the virtual environment in the docker container.
 Indeed, amalgam builds links with absolute path which will be break if you don't use the same directory tree.
 
- * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container.
+ * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container. If not used, you will have root rights.
  * ``` -e W_DIR=$SHARED_DIR ``` to set the working directory as the shared directory in the docker container.
 
 amalgam will be call directly in the docker container terminal.
@@ -58,6 +58,16 @@ To reproduce the same analyses as in the paper, use the tree archives.
 
 use fastq-dump [https://edwards.sdsu.edu/research/fastq-dump/](https://edwards.sdsu.edu/research/fastq-dump/) from sra-toolkit to easily download data from ncbi.
 
+
+To install sratoolkit:
+``` sh
+cd /opt/
+wget "http://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.8.2/sratoolkit.2.8.2-ubuntu64.tar.gz" && tar zxf sratoolkit.2.8.2-ubuntu64.tar.gz && rm sratoolkit.2.8.2-ubuntu64.tar.gz
+export PATH=/opt/sratoolkit.2.8.2-ubuntu64/bin/:$PATH
+```
+
+To download data:
+
 ``` sh
 export DATA_DIR=$W_DIR/data/
 
@@ -67,7 +77,7 @@ cd $DATA_DIR
 mkdir -p rna_seq
 SRR=SRR636918
 
-#All archive 
+#the whole archive 
 fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 
 #A subset
@@ -90,7 +100,7 @@ cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
 
-Or you can simply get it from [here](data/rna_seq.tar.gz) and put it in $DATA_DIR after decompress it
+Or you can simply get it from [here](data/rna_seq.tar.gz) and put it in $DATA_DIR after decompress it (``` tar xvzf  rna_seq.tar.gz ```)
 
 
 ### Prepare the sample sheet file describing ran seq data
