@@ -158,7 +158,7 @@ cd api_ensembl
 mkdir -p src
 cd src
 
-sudo apt-get install -qy libdbi-perl liblist-moreutils-perl libdbd-mysql-perl &
+sudo apt-get install -qy libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
 
 git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
 git clone https://github.com/Ensembl/ensembl-compara.git
