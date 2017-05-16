@@ -128,7 +128,7 @@ An example:
 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
 
 
@@ -281,7 +281,7 @@ You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
 #### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /root/directory/data/draft_transcriptomes.fa	|no
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
 
 Warning, draft_transcriptomes.fa sequences must be CDSs. UTR will not be trim.
 
@@ -300,7 +300,7 @@ You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
 #### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /root/directory/data/draft_transcriptomes.fa	|no
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
 
 Warning, draft_transcriptomes.fa sequences must be CDSs. UTR will not be trim.
 
@@ -318,7 +318,7 @@ amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $
 #### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/root/directory/data/rna_seq/Mus_musculus_1.fq	|/root/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
+AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
 
 
 You can copy it or get it from [here](data/sample_sheet.only_assisted.tsv) and put it in $DATA_DIR
@@ -342,13 +342,4 @@ You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
-```
-
-
-# TODO
-
-use:
-
-```
-docker run --log-driver=none -e WD=$PWD -v $PWD/example/data/:"$PWD/example/data" --rm -i carinerey/amalgam:latest bash -c 'cd $WD && ls $WD/example/* && echo $WD'
 ```
