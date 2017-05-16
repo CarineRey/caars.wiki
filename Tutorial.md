@@ -27,7 +27,7 @@ You **must** use:
  *  ``` -v $SHARED_DIR:$SHARED_DIR  ``` to share your working directory between your computer and the virtual environment in the docker container.
 Indeed, amalgam builds links with absolute path which will be break if you don't use the same directory tree.
 
- * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container. If not used, you will have root rights.
+ * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container (you can use sudo rights). If not used, you will have root rights.
  * ``` -e W_DIR=$SHARED_DIR ``` to set the working directory as the shared directory in the docker container.
 
 amalgam will be call directly in the docker container terminal.
@@ -157,6 +157,9 @@ mkdir -p  api_ensembl
 cd api_ensembl
 mkdir -p src
 cd src
+
+apt-get install libdbi-perl liblist-moreutils-perl libdbd-mysql-perl &
+
 git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
 git clone https://github.com/Ensembl/ensembl-compara.git
 git clone https://github.com/Ensembl/ensembl.git
@@ -166,7 +169,6 @@ PERL5LIB=${PERL5LIB}:${PWD}/bioperl-live
 PERL5LIB=${PERL5LIB}:${PWD}/ensembl-compara/modules
 PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
 
-apt-get install libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
 ```
 
 
