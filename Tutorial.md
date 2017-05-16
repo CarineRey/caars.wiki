@@ -78,10 +78,10 @@ cd $DATA_DIR
 mkdir -p rna_seq
 SRR=SRR636918
 
-#the whole archive 
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
+##the whole archive
+#fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 
-#A subset
+##A subset
 fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -N 100000 -X 200000 $SRR
 
 ```
