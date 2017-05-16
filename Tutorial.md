@@ -260,19 +260,42 @@ echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis
 ### Basic usage
 
 #### First check input
-```
+```sh
 export RUN_DIR=$W_DIR/working_dir
 export OUT_DIR=$W_DIR/output_dir
 mkdir -p $RUN_DIR $OUT_DIR
 cd $RUN_DIR
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5  --just-parse-input
 ```
-#### Run all
-```
+#### Run all steps
+```sh
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
-### Custom Usage
+### Output files
+
+In the directory where you launch amalgam, a directory called ```_bistro``` has been build. It contains all results ordered and named by their ID. IDs are automatically given and are not very "clear" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...).
+This data structure allows checking if a step has ever been made in a previous run, and if it exist, not to run it again, but use it.
+
+Your result are stored in the directory specify by ```--outdir```. All files contain in this output directory are in fact links to their corresponding files in the ```_bistro``` directory  .
+
+In the ```--outdir``` you will find 5 directories:
+  * Configuration (contain configuration files about helper and guides sequences)
+  * _files (contain links to files in the ```_bistro``` directory )
+  * draft_assemblies (contain draft assemblies: raw sequences and cds fro each target species)
+  * reconstructed_sequences (contain all sequences reconstructed by amalgam put together)
+  * merged_families_dir (contain result for each gene families):
+      *  Filter_summary -> Filtering summary (sequences discarding and filter measurement for each sequence)
+      *  Sp2Seq_link -> links between sequence names and species
+      *  Merged_fasta -> MSA with redundancy removed and filtered
+      *  Merged_tree -> gene tree with redundancy removed and filtered
+      *  Reconciled_Gene_tree -> reconciled gene tree after redundancy removing
+      *  Orthologs -> ortholog relationship definition after reconciliation
+      *  DL_events -> Duplication/Losses events
+      *  Realigned_fasta -> MSA realigned using reconciled gene tree
+
+
+### Custom Usages
 
 #### I want to integrate my draft transcriptome withtout RNA-seq data
 
