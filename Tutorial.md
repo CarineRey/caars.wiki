@@ -309,7 +309,7 @@ AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /shared/direc
 
 Warning, draft_transcriptomes.fa sequences must be CDSs. UTR will not be trim.
 
-# You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome.tsv) and put it in $DATA_DIR
+You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome.tsv) and put it in $DATA_DIR
 
 ### Run Amalgam
 
