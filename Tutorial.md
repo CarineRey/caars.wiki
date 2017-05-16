@@ -52,7 +52,7 @@ We will use paired-end data from Mus musculus kidney [(Fushan AA et al., "Gene e
 * (SRR636917)
 * (SRR636916)
 
-To reproduce the same analyses as in the paper, use the tree archives.
+To reproduce the same analyses as in the paper, use the three archives.
 
 #### Download SRA archive in a directory named rna_seq
 
