@@ -173,6 +173,7 @@ PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
 
 
 #### Species choices:
+
 In this tutorial, we will use a subset of gene families from Ensembl for 13 mammals:
 
 Common name |Taxon ID   |Scientific name	| Ensembl Protein Prefix
@@ -192,16 +193,14 @@ Guinea Pig	|10141	|Cavia_porcellus	|ENSCPOP0
 Squirrel	|43179	|Ictidomys_tridecemlineatus	|ENSSTOP0
 
 
-We voluntary discard mouse.
+We voluntary discarded mouse.
+
+#### Use API to retrieve Family:
+
+The script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl).
 
 
-
-#### Use API to retrieve Family
-
-the script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl)
-
-
-```
+```sh
 # To get given families
 cd $DATA_DIR
 
@@ -250,7 +249,7 @@ We get Ensembl species tree and we keep only previous species.
 
 The species tree is available [here](data/species.nw) or you can run following lines to build it.
 
-```
+```sh
 cd $DATA_DIR
 echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis_catus),Myotis_lucifugus),(Ovis_aries,Sus_scrofa)),(((Homo_sapiens,Callithrix_jacchus),Otolemur_garnettii),(((Mus_musculus,Ictidomys_tridecemlineatus),Cavia_porcellus),Oryctolagus_cuniculus))));" > species.tree
 ```
@@ -273,7 +272,7 @@ amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_shee
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
-### Custum Usage
+### Custom Usage
 
 #### I want to integrate my draft transcriptome withtout RNA-seq data
 
