@@ -321,7 +321,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/draft_transcriptomes.fa
 ```
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
@@ -335,7 +335,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_draft_transcriptome.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
@@ -345,7 +345,7 @@ amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA
 
 You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
@@ -360,7 +360,7 @@ wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.with_d
 ```
 
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
@@ -369,7 +369,7 @@ amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $
 
 #### I do not want to build a draft transcriptome but just use the assisted assembler for few families
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
@@ -382,16 +382,16 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_assisted.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/"only_assisted" --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
 
-#### I want to refine my MSA
+#### I want to refine my MSA or predict homology relationship
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 
@@ -402,7 +402,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornaseq.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --refineali
