@@ -405,5 +405,5 @@ wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornas
 ### Run Amalgam
 
 ```
-amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
+amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --refineali
 ```
