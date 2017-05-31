@@ -1,76 +1,99 @@
 # Tutorial
 
+With Amalgam you can at the same time both assemble **and** annotate transcripts. The assembly is facilitated by using guide taxa (*i. e.* sister species that can be highly divergent). The transcripts are then inserted in user-provided multi-species alignments. Gene trees are subsequently inferred and the annotation is performed using the phylogenetic information in the trees.
 
-## Quick installation using Docker
-
-The easiest way to install Amalgam on your computer is with a `Docker`container (*if you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
-
-If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) `Docker` will create a local environment on your computer. The main interest of this installation process is that you don't have to install all Amalgam dependencies (such as blast, Trinity...); they all will be packaged within the Amalgam `Docker` image. 
+In this tutorial we will assemble and annotate a mouse test RNA-Seq dataset.
 
 
+## Installing Amalgam using Docker: the easy way
 
-#### Docker starting
+Amalgam uses a lot of dependencies (such as blast, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all Amalgam dependencies; they all will be packaged within the Amalgam `Docker` image (*If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
 
-We will use the variable $SHARED_DIR as the directory share by your machine and the docker
+If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
 
-``` sh
-cd /shared/directory
-export SHARED_DIR=$PWD
 
-# start the docker
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e W_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash
+#### Docker starting (several seconds to a few minutes)
 
+We will use the `Docker` image named `carinerey/amalgam`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where Amalgam and all its dependencies are already installed).
+
+In order to interact with the `Docker` container environment, you first need to create a shared directory on your machine (that will be used for the interaction between the `Docker` container and your machine).
+
+
+``` R
+# ON YOUR MACHINE
+
+crey@local:~$ mkdir /home/crey/shared/     # whatever directory
+crey@local:~$ cd /home/crey/shared/ 
 ```
 
-You **must** use:
- *  ``` -v $SHARED_DIR:$SHARED_DIR  ``` to share your working directory between your computer and the virtual environment in the docker container.
-Indeed, amalgam builds links with absolute path which will be break if you don't use the same directory tree.
+We can now start the `Docker` container with the image `carinerey/amalgam`.
 
- * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container (you can use sudo rights to become root (``` sudo su - ``` )). If not used, you will have root rights.
- * ``` -e W_DIR=$SHARED_DIR ``` to set the working directory as the shared directory in the docker container.
+``` R
+# ON YOUR MACHINE
 
-amalgam will be call directly in the docker container terminal.
+crey@local:~/shared$ export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
+# start the docker named carinerey/amalgam
+# the first image download can take several minutes (around 2Go)
+# loading the image the next times should take a few seconds
+crey@local:~/shared$ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash 
 
+# "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
+# "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
+```
 
-## Data acquisition
-
-amalgam needs in input:
-
-*    rna-seq data
-*    a sample sheet file describing rna-seq data
-*    a directory with family alignments
-*    a directory with species-sequence link files
-*    a species tree file
+*Please note that *`SHARED_DIR`* **must** contain an absolute path – as we did here. Indeed, Amalgam builds links with absolute path. These links will be broken if you don't use the same directory tree*.
 
 
-### Get RNA-seq data
+Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_amalgam@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** 
 
-We will use paired-end data from Mus musculus kidney [(Fushan AA et al., "Gene expression defines natural changes in mammalian lifespan.", Aging Cell, 2015 Feb 9;14(3):352-65)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)
-
-* SRR636918
-* (SRR636917)
-* (SRR636916)
-
-To reproduce the same analyses as in the paper, use the three archives.
-
-#### Download SRA archive in a directory named rna_seq
-
-use fastq-dump [https://edwards.sdsu.edu/research/fastq-dump/](https://edwards.sdsu.edu/research/fastq-dump/) from sra-toolkit to easily download data from ncbi.
+*(If you installed Amalgam without `Docker`, you remain on your local machine and must just `export SHARED_DIR=$PWD`.)*
 
 
-To install sratoolkit:
-``` sh
+## Running Amalgam: example on mouse test data
+
+Now that installation is complete, we can run Amalgam. We first need to collect the input data. Amalgam needs as input 5 items (full description of each item is below):
+
+1.    RNA-Seq data from one or several species
+2.    a sample sheet file describing RNA-Seq data
+3.    a directory with gene family alignments
+4.    a directory with species-sequence link files
+5.    a species tree file
+
+
+####Data acquisition
+
+##### Get RNA-seq data
+
+RNA-Seq data in Amalgam can be from one or multiple model or non-model species and can be single- or paired-end (stranded or not). Input files must be in `fastq` format. In this tutorial, we will use a subset of a paired-end unstranded RNA-Seq library from *Mus musculus* kidney (available in the [SRA database](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=search_seq_name) from [Fushan AA *et al.* (2015)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)):
+
+###### Download SRA archive in a directory named `$DATA_DIR`
+
+**To get the test data, simply run in your** `Docker` **container:**
+
+``` R
+export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
+mkdir -p $DATA_DIR
+cd $DATA_DIR
+# download and unzip data in DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
+```
+
+This dataset is just a subset of the SRA `SRR636918` archive. It is much enough for this tutorial. However, if you want to retrieve the full archive, you must use [`fastq-dump`](https://edwards.sdsu.edu/research/fastq-dump/) from `sra-toolkit`. *To reproduce the same analyses as in the paper, use in addition SRR636917 and SRR636916.*
+
+####### Install full data (if interested in reproducing the paper results)
+
+First, install `sratoolkit` by entering the command below:
+``` R
 mkdir -p $HOME/bin
 cd $HOME/bin
 wget "http://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.8.2/sratoolkit.2.8.2-ubuntu64.tar.gz" && tar zxf sratoolkit.2.8.2-ubuntu64.tar.gz && rm sratoolkit.2.8.2-ubuntu64.tar.gz
 export PATH=$HOME/bin/sratoolkit.2.8.2-ubuntu64/bin/:$PATH
 ```
 
-To download data:
+Then, just download data:
 
-``` sh
-export DATA_DIR=$W_DIR/data/
-
+``` R
+export DATA_DIR=$SHARED_DIR/data/
 mkdir -p $DATA_DIR
 # download data
 cd $DATA_DIR
@@ -78,107 +101,56 @@ mkdir -p rna_seq
 SRR=SRR636918
 
 ##the whole archive
-#fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
-
-##A subset
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -N 100000 -X 200000 $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 
 ```
-2 files will be created for each archive
+*Note that 2 files will be created for each archive.*
 
+We can rename the files:
 
-#### Rename files
-
-``` sh
-SRR="SRR636918"
-mv rna_seq/"$SRR"_1.fastq  rna_seq/Mus_musculus_1.fq
-mv rna_seq/"$SRR"_2.fastq  rna_seq/Mus_musculus_2.fq
-
-# or if you want to use several archives:
+``` R
 cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
 
-Or you can simply get it from [here](data/rna_seq.tar.gz) and put it in $DATA_DIR after decompress it (``` tar xvzf  rna_seq.tar.gz ```)
+##### Prepare the sample sheet file describing RNA-Seq data
 
+This file contains the information describing RNA-Seq data and associates each sample file to some characteristics. This file is composed of 10 tab-delimited columns:
 
-### Prepare the sample sheet file describing ran seq data
-
-This file is composed of 10 tabulated delimited columns:
-
-*   Sample ID: an unique identifiant (3 capital letters is recommended)
-*   Sample species name: the species of the sample
-*   Reference species name: Guide species to annotate the sample. (if several, separated by comma)
-*   Path for a single-end RNA-seq run : Single fastq file path (if paired data write -)
-*   Path for a double-end RNA-seq run : Left fastq file path (if single data write -)
-*   Path for a double-end RNA-seq run : Right fastq file path (if single data write -)
-*   Strand and type of the RNA-seq run : F,R,RF,FR,US,UP 
-     * US/UP: unstranded Single/Paired
-     * F/R: single stranded Forward/Reverse
-     * RF/FR: paired stranded
-*   Run standard pipeline on data : Yes or No  (Build a draft assembly (if not provided) and dispatch sequences in families according similarities)
-*   Path to a given trinity assembly : fasta file path of a first draft assembly.
-*   Run apytram on data : Yes or No (Use apytram to build an assisted assembly at the family level)
+1.  **Sample ID:** a unique identifier describing the sample (such as `AMM` for **A**malgam _**M**us_ _**M**usculus_). This will be the prefix of all sequences.
+2.  **Sample species name** (here, `Mus_musculus`)
+3.  **Reference species name:** Guide species to annotate the sample (if several, separated by comma) (here, `Homo_sapiens`)
+4.   **Path for a SE RNA-seq run:** `/path/to/my/SE/single.fastq` (if PE data write: `-`)
+5.   **Path for a PE RNA-seq run:** `/path/to/my/PE/data.R1.fastq` (if SE data write: `-`)
+6.   **Path for a PE RNA-seq run:** `/path/to/my/PE/data.R2.fastq` (if SE data write: `-`)
+7.   **Strand and type of the RNA-seq run:** `F`,`R`,`RF`,`FR`,`US`or `UP` 
+     * `US`/`UP`: unstranded SE/PE
+     * `F`/`R`: SE stranded Forward/Reverse
+     * `RF`/`FR`: PE stranded
+8.   **Run standard pipeline on data:** `Yes` or `No`  (if `Yes` (typical case), this builds a draft whole-transcriptome assembly (if not provided in column 9) and dispatches sequences in families according to sequence similarities. (see Amalgam overview))
+9.   **Path to a given draft assembly:** `/path/to/my/fasta/draft/assembly.fa` (UTRs have to removed, CDS only!)
+10.  **Run assisted assembly on data:** `Yes` or `No` (if `Yes` (typical case), this builds an assisted assembly by gene family using guide sequences from this given gene family as baits (see Amalgam overview))
   
-Column order is important and colomns names are required.
+**Column order is important and column names are required.**
 
-An example:
+Here is an example table:
 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
+AMM	|Mus_musculus	|Homo_sapiens	|-	|/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
 
+You can copy this example table or get it from [here](data/sample_sheet.tsv) and put it in `$DATA_DIR`.
 
-You can copy it or get it from [here](data/sample_sheet.tsv) and put it in $DATA_DIR
-
-``` sh
+``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.tsv
+wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.tsv
 ```
 
-### Prepare directory with family alignments and a directory with species-sequence link files
+##### Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files
 
-We will use gene families form the Ensembl Compara dataset.
-
-We will put all script in a directory called script
-
-``` sh
-export SCRIPTS_DIR=$W_DIR/scripts/
-mkdir -p $SCRIPTS_DIR
-```
-
-
-#### Install Ensembl API
-
-[http://www.ensembl.org/info/docs/api/api_git.html](http://www.ensembl.org/info/docs/api/api_git.html)
-
-```
-
-cd $HOME/bin
-mkdir -p  api_ensembl 
-cd api_ensembl
-mkdir -p src
-cd src
-
-sudo apt-get install -qy libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
-
-git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
-git clone https://github.com/Ensembl/ensembl-compara.git
-git clone https://github.com/Ensembl/ensembl.git
-
-
-PERL5LIB=${PERL5LIB}:${PWD}/bioperl-live
-PERL5LIB=${PERL5LIB}:${PWD}/ensembl-compara/modules
-PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
-
-```
-
-
-#### Species choices:
-
-In this tutorial, we will use a subset of gene families from Ensembl for 13 mammals:
+Here we retrieve the existing gene families that will be used in Amalgam. In this tutorial, we will use some gene families from the Ensembl Compara dataset (but in real life you can use other nucleotide level multispecies alignments, from public or in-house databases). To fasten the process, in this tutorial we subset the Compara dataset to keep only 13 Mammal representatives (we voluntary discarded mouse).
 
 Common name |Taxon ID   |Scientific name	| Ensembl Protein Prefix
 ---| --- | --- | --- 
@@ -197,18 +169,45 @@ Guinea Pig	|10141	|Cavia_porcellus	|ENSCPOP0
 Squirrel	|43179	|Ictidomys_tridecemlineatus	|ENSSTOP0
 
 
-We voluntary discarded mouse.
+The fast way to get the subset of families with only sequences from the 13 species listed above (useful for this tutorial) is to run:
 
-#### Use API to retrieve Family:
+``` R
+here WGET
+```
 
-The script "Get\_gene\_family\_compara.ok.pl" is available [here](scripts/Get_gene_family_compara.ok.pl).
+
+If ever you wanted to use other gene families, you can also download them directly from the Ensembl API using some scripts (see below). 
+
+###### Gene family downloading from Ensembl API
+
+First, install Ensembl API in your `Docker` container (just copy and paste the following lines; see [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API).
+
+``` R
+mkdir $HOME/bin && cd $HOME/bin
+mkdir -p api_ensembl && cd api_ensembl
+mkdir -p src && cd src
+git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
+git clone https://github.com/Ensembl/ensembl-compara.git && git clone https://github.com/Ensembl/ensembl.git
+PERL5LIB=${PERL5LIB}:${PWD}/bioperl-live
+PERL5LIB=${PERL5LIB}:${PWD}/ensembl-compara/modules
+PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
+sudo apt-get install -qy libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
+
+```
+
+Then, create a directory to keep the scripts.
+
+``` sh
+export SCRIPTS_DIR=$SHARED_DIR/scripts/
+mkdir -p $SCRIPTS_DIR
+```
+
+The script `Get\_gene\_family\_compara.ok.pl` is available [here](scripts/Get_gene_family_compara.ok.pl).
 
 ``` sh
 cd $SCRIPTS_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/scripts/Get_gene_family_compara.ok.pl
-```
+wget https://github.com/CarineRey/amalgam/wiki/scripts/Get_gene_family_compara.ok.pl
 
-```sh
 # To get given families
 cd $DATA_DIR
 
@@ -216,13 +215,14 @@ perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodon
 
 # To get all families as in the paper
 
-perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
+perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
 ```
 
-### Prepare the species tree file
+After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species links (in `$DATA_DIR/Seq2SpTable`).
 
+##### Prepare the species tree file
 
-We get Ensembl species tree and we keep only previous species.
+We finally need a last input file for Amalgam: the **species tree file**. Here, we get the Ensembl Compara species tree and we keep only 14 previous species (mouse included).
 
 ```
       /-Loxodonta_africana
@@ -259,34 +259,37 @@ The species tree is available [here](data/species.nw)
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/species.nw
-```
-or you can run following lines to build it.
-
-```sh
-cd $DATA_DIR
-echo "((Loxodonta_africana,Dasypus_novemcinctus),((((Mustela_putorius_furo,Felis_catus),Myotis_lucifugus),(Ovis_aries,Sus_scrofa)),(((Homo_sapiens,Callithrix_jacchus),Otolemur_garnettii),(((Mus_musculus,Ictidomys_tridecemlineatus),Cavia_porcellus),Oryctolagus_cuniculus))));" > species.tree
+wget https://github.com/CarineRey/amalgam/wiki/data/species.nw
 ```
 
+#### Running Amalgam
 
-##  Run Amalgam
+##### Most frequent usage
 
-### Basic usage
+###### First step: check input files (OPTIONAL but highly recommended)
 
-#### First check input
-```sh
-export RUN_DIR=$W_DIR/working_dir
-export OUT_DIR=$W_DIR/output_dir
+Data verification can be useful in order to avoid running Amalgam for hours before bugging (*e. g.* because of misspelling of a file name).
+
+``` R
+export RUN_DIR=$SHARED_DIR/working_dir
+export OUT_DIR=$SHARED_DIR/output_dir
 mkdir -p $RUN_DIR $OUT_DIR
 cd $RUN_DIR
-amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5  --just-parse-input
+amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
 ```
-#### Run all steps
-```sh
+
+*No error message should appear; if ever this happens, the error messages should lead you towards the problematic input file(s). If the problem persists, please contact me: carine.rey [at] ens-lyon.fr.*
+
+
+###### Second step: run Amalgam
+
+You can now run Amalgam, hurrah! \\o/ This should take several minutes on your machine.
+
+``` R
 amalgam_app.byte  --outdir $OUT_DIR/"basic" --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
-### Output files
+###### Third step: check output files
 
 In the directory where you launch amalgam, a directory called ```_bistro``` has been build. It contains all results ordered and named by their ID. IDs are automatically given and are not very "clear" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...).
 This data structure allows checking if a step has ever been made in a previous run, and if it exist, not to run it again, but use it.
@@ -294,11 +297,11 @@ This data structure allows checking if a step has ever been made in a previous r
 Your result are stored in the directory specify by ```--outdir```. All files contain in this output directory are in fact links to their corresponding files in the ```_bistro``` directory  .
 
 In the ```--outdir``` you will find 5 directories:
-  * Configuration (contain configuration files about helper and guides sequences)
-  * _files (contain links to files in the ```_bistro``` directory )
-  * draft_assemblies (contain draft assemblies: raw sequences and cds fro each target species)
-  * reconstructed_sequences (contain all sequences reconstructed by amalgam put together)
-  * merged_families_dir (contain result for each gene families):
+1. Configuration (contain configuration files about helper and guides sequences)
+2. _files (contain links to files in the ```_bistro``` directory )
+3. draft_assemblies (contain draft assemblies: raw sequences and cds fro each target species)
+4. reconstructed_sequences (contain all sequences reconstructed by amalgam put together)
+5. merged_families_dir (contain result for each gene families):
       *  Filter_summary -> Filtering summary (sequences discarding and filter measurement for each sequence)
       *  Sp2Seq_link -> links between sequence names and species
       *  Merged_fasta -> MSA with redundancy removed and filtered
@@ -306,7 +309,6 @@ In the ```--outdir``` you will find 5 directories:
       *  Reconciled_Gene_tree -> reconciled gene tree after redundancy removing
       *  Orthologs -> ortholog relationship definition after reconciliation
       *  DL_events -> Duplication/Losses events
-      *  Realigned_fasta -> MSA realigned using reconciled gene tree
 
 
 ### Custom Usages
@@ -406,3 +408,17 @@ wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornas
 ```
 amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --refineali
 ```
+
+
+
+##TO DO LIST
+
+Explain column 8, 9 and 10 (yes or No) in sample sheet file
+
+%ettre familles à disposition de l'utilisateur pour le tuto
+
+Add names of directories created in step 4 of data acquisition
+
+wget https://github.com/CarineRey/amalgam/wiki/data/species.nw --> wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
+
+Ensembl API not working?
