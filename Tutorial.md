@@ -413,12 +413,12 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 
 ##TO DO LIST
 
-Explain column 8, 9 and 10 (yes or No) in sample sheet file
+- [ ] Explain column 8, 9 and 10 (yes or No) in sample sheet file
 
-%ettre familles à disposition de l'utilisateur pour le tuto
+- [X] %ettre familles à disposition de l'utilisateur pour le tuto
 
-Add names of directories created in step 4 of data acquisition
+- [X] Add names of directories created in step 4 of data acquisition
 
-wget https://github.com/CarineRey/amalgam/wiki/data/species.nw --> wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
+- [X] wget https://github.com/CarineRey/amalgam/wiki/data/species.nw --> wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
 
-Ensembl API not working?
+- [ ] Ensembl API not working?
