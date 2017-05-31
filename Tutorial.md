@@ -321,7 +321,7 @@ You can get a draft transcriptome [here](data/draft_transcriptomes.fa) and put i
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/draft_transcriptomes.fa
+wget https://github.com/CarineRey/amalgam/wiki/data/draft_transcriptomes.fa
 ```
 
 ##### Change the sample sheet by 
@@ -335,7 +335,7 @@ You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_draft_transcriptome.tsv
+wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.only_draft_transcriptome.tsv
 ```
 
 ##### Run Amalgam
@@ -359,7 +359,7 @@ You can copy it or get it from [here](data/sample_sheet.with_draft_transcriptome
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.with_draft_transcriptome.tsv
+wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.with_draft_transcriptome.tsv
 ```
 
 
@@ -382,7 +382,7 @@ You can copy it or get it from [here](data/sample_sheet.only_assisted.tsv) and p
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_assisted.tsv
+wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.only_assisted.tsv
 ```
 
 ##### Run Amalgam
@@ -402,7 +402,7 @@ You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornaseq.tsv
+wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.nornaseq.tsv
 ```
 
 ##### Run Amalgam
