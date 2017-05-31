@@ -3,7 +3,7 @@
 
 ## Quick installation
 
-To avoid to install all <span style="color:blue"> Amalgam </span> dependencies, we will use the amalgam docker container.
+To avoid to install all Amalgam dependencies, we will use the amalgam docker container.
 
 If you don't have `Docker` on your machine, get it here [https://docs.docker.com/engine/installation/#/install-docker-engine](https://docs.docker.com/engine/installation/#/install-docker-engine).
 
