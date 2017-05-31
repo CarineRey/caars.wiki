@@ -27,7 +27,7 @@ You **must** use:
  *  ``` -v $SHARED_DIR:$SHARED_DIR  ``` to share your working directory between your computer and the virtual environment in the docker container.
 Indeed, amalgam builds links with absolute path which will be break if you don't use the same directory tree.
 
- * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container (you can use sudo rights). If not used, you will have root rights.
+ * ``` -e LOCAL_USER_ID=`id -u $USER` ``` to allow giving user rights on files created in the docker container (you can use sudo rights to become root (``` sudo su - ``` )). If not used, you will have root rights.
  * ``` -e W_DIR=$SHARED_DIR ``` to set the working directory as the shared directory in the docker container.
 
 amalgam will be call directly in the docker container terminal.
