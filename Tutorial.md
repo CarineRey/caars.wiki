@@ -1,7 +1,7 @@
 # Tutorial
 
 
-## Quick installation using `Docker`
+## Quick installation using Docker
 
 The easiest way to install Amalgam is with a `Docker`container (*if you don't want to use `Docker` and prefer to install it from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
 
