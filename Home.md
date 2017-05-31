@@ -16,11 +16,16 @@ Go to the [Tutorial](Tutorial) page to have usage examples.
 
 # Installing amalgam
 
-## With Docker
+## Easy Installation (With Docker)
 
 ## From source
 
+The easiest way to install Amalgam on your computer is with a `Docker`container but if you don't want to (or you can't)  use * `Docker` *  you can install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
 
 # How does amalgam work ?
 
 ## Amalgam overview
+[[pipeline_simple.png]]
+
+
+
