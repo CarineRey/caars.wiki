@@ -1,16 +1,15 @@
 # Tutorial
 
 
-## Quick installation
+## Quick installation using Docker
 
-To avoid to install all Amalgam dependencies, we will use the amalgam docker container.
+The easiest way to install Amalgam on your computer is with a `Docker`container (*if you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
 
-If you have not docker on your machine, get it here [https://docs.docker.com/engine/installation/#/install-docker-engine](https://docs.docker.com/engine/installation/#/install-docker-engine).
-
-If you want to install Amalgam and its dependencies, see [INSTALL.md](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md). 
+If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) `Docker` will create a local environment on your computer. The main interest of this installation process is that you don't have to install all Amalgam dependencies (such as blast, Trinity...); they all will be packaged within the Amalgam `Docker` image. 
 
 
-## Docker starting
+
+#### Docker starting
 
 We will use the variable $SHARED_DIR as the directory share by your machine and the docker
 
@@ -321,7 +320,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/draft_transcriptomes.fa
 ```
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-	|-	|-	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
@@ -335,7 +334,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_draft_transcriptome.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
@@ -345,7 +344,7 @@ amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA
 
 You can get one [here](data/draft_transcriptomes.fa) and put it in $DATA_DIR
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptomes.fa	|no
@@ -360,7 +359,7 @@ wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.with_d
 ```
 
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
@@ -369,7 +368,7 @@ amalgam_app.byte --outdir $OUTT_DIR/"with_draft_transcriptomes" --sample-sheet $
 
 #### I do not want to build a draft transcriptome but just use the assisted assembler for few families
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|-/shared/directory/data/rna_seq/Mus_musculus_1.fq	|/shared/directory/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
@@ -382,16 +381,16 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.only_assisted.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
 amalgam_app.byte --outdir $OUT_DIR/"only_assisted" --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
 ```
 
 
-#### I want to refine my MSA
+#### I want to refine my MSA or predict homology relationship
 
-#### Change the sample sheet by 
+##### Change the sample sheet by 
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 
@@ -402,8 +401,8 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/Tutorial/data/sample_sheet.nornaseq.tsv
 ```
 
-### Run Amalgam
+##### Run Amalgam
 
 ```
-amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50  --refineali
+amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --refineali
 ```

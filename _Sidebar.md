@@ -1,0 +1,8 @@
+* [Preamble](home#preamble)
+* [Quick start](home#quick-start)
+* [Installing](home#installing-amalgam)
+   * [Using Docker](home#with-docker)
+   * [Without Docker](home#without-docker)
+* [What does Amalgam  work?](home#how-does-amalgam-work)
+   * [Graphical representation of what amalgam does](home#how-does-amalgam-work)
+* [Tutorial](tutorial)
