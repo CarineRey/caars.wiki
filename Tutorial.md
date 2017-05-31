@@ -172,7 +172,9 @@ Squirrel	|43179	|Ictidomys_tridecemlineatus	|ENSSTOP0
 The fast way to get the subset of families with only sequences from the 13 species listed above (useful for this tutorial) is to run:
 
 ``` R
-here WGET
+cd $DATA_DIR
+wget https://github.com/CarineRey/amalgam/wiki/data/MSA.tar.gz && tar xvzf MSA.tar.gz
+wget https://github.com/CarineRey/amalgam/wiki/data/Seq2SpTable.tar.gz && tar xvzf Seq2SpTable.tar.gz
 ```
 
 
@@ -255,11 +257,11 @@ We finally need a last input file for Amalgam: the **species tree file**. Here, 
 
 ```
 
-The species tree is available [here](data/species.nw)
+The species tree is available [here](data/species.tree)
 
 ``` sh
 cd $DATA_DIR
-wget https://github.com/CarineRey/amalgam/wiki/data/species.nw
+wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
 ```
 
 #### Running Amalgam
