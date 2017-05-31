@@ -5,7 +5,7 @@
 
 To avoid to install all Amalgam dependencies, we will use the amalgam docker container.
 
-If you don't have `Docker` on your machine, get it here [https://docs.docker.com/engine/installation/#/install-docker-engine](https://docs.docker.com/engine/installation/#/install-docker-engine).
+If you don't have `Docker` on your machine, get it [directly from `Docker` webpage](https://docs.docker.com/engine/installation/#/install-docker-engine). (*Be aware that installation might differ if you're a Linux or a Mac user*)
 
 If you want to install Amalgam and its dependencies, see [INSTALL.md](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md). 
 
