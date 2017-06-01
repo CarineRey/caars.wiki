@@ -338,7 +338,7 @@ In the `outdir` you will find 4 directories. **All these directories are created
 2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
 3. `assembly_results_only_seq`: contains all sequences reconstructed by Amalgam (concatenated in a single file) and a table with the annotation by family
 
-*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the `_bistro` directory). This is not useful for the user.*
+*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_bistro`* directory). This is not useful for the user.*
 
 #### How to use Amalgam results?
 
