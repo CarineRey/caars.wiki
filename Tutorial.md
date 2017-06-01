@@ -1,6 +1,6 @@
 
-   * [Installing Amalgam using Docker: the easy way](#installing-amalgam-using-docker-the-easy-way)
-      * [Docker starting (several seconds to a few minutes)](#docker-starting-several-seconds-to-a-few-minutes)
+   * [Installing Amalgam](#installing-amalgam)
+      * [Using Docker: the easy way (several seconds to a few minutes)](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
    * [Running Amalgam: example on mouse test data](#running-amalgam-example-on-mouse-test-data)
       * [Data acquisition](#data-acquisition)
          * [Get RNA-Seq data](#get-rna-seq-data)
@@ -24,14 +24,14 @@ With Amalgam you can at the same time both assemble **and** annotate transcripts
 
 In this tutorial we will assemble and annotate a mouse test RNA-Seq dataset.
 
-# Installing Amalgam using Docker: the easy way
+# Installing Amalgam
 
 Amalgam uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all Amalgam dependencies; they all will be packaged within the Amalgam `Docker` image (*If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
 
 If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
 
 
-## Docker starting (several seconds to a few minutes)
+## Using Docker: the easy way (several seconds to a few minutes)
 
 We will use the `Docker` image named `carinerey/amalgam`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where Amalgam and all its dependencies are already installed).
 
