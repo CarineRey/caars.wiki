@@ -1,41 +1,28 @@
-------
-
-With Amalgam you can at the same time both assemble **and** annotate transcripts. The assembly is facilitated by using guide taxa (*i. e.* sister species that can be highly divergent). The transcripts are then inserted in user-provided multi-species alignments. Gene trees are subsequently inferred and the annotation is performed using the phylogenetic information in the trees.
-
-In this tutorial we will assemble and annotate a mouse test RNA-Seq dataset.
-
-------
-
-Table of Contents
-=================
 
    * [Installing Amalgam using Docker: the easy way](#installing-amalgam-using-docker-the-easy-way)
       * [Docker starting (several seconds to a few minutes)](#docker-starting-several-seconds-to-a-few-minutes)
    * [Running Amalgam: example on mouse test data](#running-amalgam-example-on-mouse-test-data)
       * [Data acquisition](#data-acquisition)
          * [Get RNA-Seq data](#get-rna-seq-data)
-            * [Download SRA archive in a directory named $DATA_DIR](#download-sra-archive-in-a-directory-named-data_dir)
-               * [Install full data (if interested in reproducing the paper results)](#install-full-data-if-interested-in-reproducing-the-paper-results)
          * [Prepare the sample sheet file describing RNA-Seq data](#prepare-the-sample-sheet-file-describing-rna-seq-data)
          * [Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files](#prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-link-files)
-            * [Gene family downloading from Ensembl API](#gene-family-downloading-from-ensembl-api)
          * [Prepare the species tree file](#prepare-the-species-tree-file)
       * [Running Amalgam](#running-amalgam)
          * [Most frequent usage](#most-frequent-usage)
-            * [First step: check input files (OPTIONAL but highly recommended)](#first-step-check-input-files-optional-but-highly-recommended)
-            * [Second step: run Amalgam](#second-step-run-amalgam)
          * [You made it! Now, how to interpret and use Amalgam output?](#you-made-it-now-how-to-interpret-and-use-amalgam-output)
-            * [What are the output files?](#what-are-the-output-files)
-            * [How to use Amalgam results?](#how-to-use-amalgam-results)
-            * [I used Docker to run Amalgam: can I exit the Docker container without losing my results? Where are the results on my local machine?](#i-used-docker-to-run-amalgam-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
    * [Going further with Amalgam: playing around with Amalgam possibilities](#going-further-with-amalgam-playing-around-with-amalgam-possibilities)
-         * [I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?](#i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-amalgam)
-         * [I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?](#i-want-to-use-amalgam-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
-         * [I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
-         * [In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#in-amalgam-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
-         * [I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#i-already-have-multiple-sequence-alignments-i-want-to-use-amalgam-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
+     
+      * [I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?](#i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-amalgam)
+      * [I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?](#i-want-to-use-amalgam-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
+      * [I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
+      * [In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#in-amalgam-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
+      * [I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#i-already-have-multiple-sequence-alignments-i-want-to-use-amalgam-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
 
 ------
+
+With Amalgam you can at the same time both assemble **and** annotate transcripts. The assembly is facilitated by using guide taxa (*i. e.* sister species that can be highly divergent). The transcripts are then inserted in user-provided multi-species alignments. Gene trees are subsequently inferred and the annotation is performed using the phylogenetic information in the trees.
+
+In this tutorial we will assemble and annotate a mouse test RNA-Seq dataset.
 
 # Installing Amalgam using Docker: the easy way
 
