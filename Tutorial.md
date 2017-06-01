@@ -316,7 +316,7 @@ amalgam_app.byte  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --
 
 **For more information on Amalgam options, run** `amalgam_app.byte -h`**.**
 
-*Note that Amalgam "remembers" what has already been runned. In the directory where you launched Amalgam, a directory called* `_bistro` *has been built. *`_bistro`* contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by Amalgam.*
+*Note that Amalgam "remembers" what has already been runned. In the directory where you launched Amalgam, a directory called* `_bistro` *has been built.* `_bistro` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by Amalgam.*
 
 ### You made it! Now, how to interpret and use Amalgam output?
 
