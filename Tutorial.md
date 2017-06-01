@@ -491,15 +491,9 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 ```
 
 
-##TO DO LIST
+## TO DO LIST
 
 - [ ] Explain column 8, 9 and 10 (yes or No) in sample sheet file
-
-- [X] %ettre familles à disposition de l'utilisateur pour le tuto
-
-- [X] Add names of directories created in step 4 of data acquisition
-
-- [X] wget https://github.com/CarineRey/amalgam/wiki/data/species.nw --> wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
 
 - [ ] Ensembl API not working?
 
@@ -511,7 +505,5 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 
 - [ ] add sister sequence in the table in the `Sp2Seq_link/` dir
 
-- [ ] add somewhere that if we are to use multiple guide species use `,` and remove all multiple guide species in the tutorial
-
-
+- [ ] replace amalgam.bite by amalgam
 
