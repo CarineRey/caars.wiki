@@ -225,7 +225,7 @@ export SCRIPTS_DIR=$SHARED_DIR/scripts/
 mkdir -p $SCRIPTS_DIR
 ```
 
-The script `Get\_gene\_family\_compara.ok.pl` is available [here](scripts/Get_gene_family_compara.ok.pl).
+The script `Get_gene_family_compara.ok.pl` is available [here](scripts/Get_gene_family_compara.ok.pl).
 
 ``` R
 cd $SCRIPTS_DIR
