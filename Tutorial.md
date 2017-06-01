@@ -173,21 +173,21 @@ wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.tsv
 
 Here we retrieve the existing gene families that will be used in Amalgam. In this tutorial, we will use some gene families from the Ensembl Compara dataset (but in real life you can use other nucleotide level multispecies alignments, from public or in-house databases). To speed up the process, in this tutorial we subset the Compara dataset to keep only 13 Mammal representatives (we voluntary discarded mouse).
 
-Common name |Taxon ID   |Scientific name	| Ensembl Protein Prefix
----| --- | --- | --- 
-Armadillo	|9361	|Dasypus_novemcinctus	|ENSDNOP0
-Elephant	|9785	|Loxodonta_africana	|ENSLAFP0
-Pig	|9823	|Sus_scrofa	|ENSSSCP0
-Sheep	|9940	|Ovis_aries	|ENSOARP0
-Microbat	|59463	|Myotis_lucifugus	|ENSMLUP0
-Cat	|9685	|Felis_catus	|ENSFCAP0
-Ferret	|9669	|Mustela\_putorius_furo	|ENSMPUP0
-Bushbaby	|30611	|Otolemur_garnettii	|ENSOGAP0
-Marmoset	|9483	|Callithrix_jacchus	|ENSCJAP0
-Human	|9606	|Homo_sapiens	|ENSP0
-Rabbit	|9986	|Oryctolagus_cuniculus	|ENSOCUP0
-Guinea Pig	|10141	|Cavia_porcellus	|ENSCPOP0
-Squirrel	|43179	|Ictidomys_tridecemlineatus	|ENSSTOP0
+Common name |Taxon ID   |Scientific name	
+---| --- | --- 
+Armadillo	|9361	|Dasypus_novemcinctus	
+Elephant	|9785	|Loxodonta_africana	
+Pig	|9823	|Sus_scrofa	
+Sheep	|9940	|Ovis_aries	
+Microbat	|59463	|Myotis_lucifugus	
+Cat	|9685	|Felis_catus	
+Ferret	|9669	|Mustela\_putorius_furo	
+Bushbaby	|30611	|Otolemur_garnettii	
+Marmoset	|9483	|Callithrix_jacchus	
+Human	|9606	|Homo_sapiens	
+Rabbit	|9986	|Oryctolagus_cuniculus	
+Guinea Pig	|10141	|Cavia_porcellus	
+Squirrel	|43179	|Ictidomys_tridecemlineatus	
 
 
 The fast way to get the subset of families with only sequences from the 13 species listed above (useful for this tutorial) is to run:
