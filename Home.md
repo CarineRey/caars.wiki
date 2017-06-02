@@ -10,6 +10,7 @@
 # Preamble
 
 
+
 # Quick start
 
 Go to the [Tutorial](Tutorial) page to have usage examples.
@@ -25,7 +26,9 @@ The easiest way to install Amalgam on your computer is with a `Docker`container 
 # How does amalgam work ?
 
 ## Amalgam overview
-[[pipeline_simple.png]]
+[[pipeline_fig_wiki.png]]
+
+
 
 
 

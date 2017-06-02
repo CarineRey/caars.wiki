@@ -466,7 +466,7 @@ Here is an example sample sheet that you can use. The `species` column refers to
 id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
-AMM	|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_1.fq	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_2.fq	|UP	|**no**	| -	|yes
+ATT|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_1.fq	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_2.fq	|UP	|**no**	| -	|yes
 
 
 
