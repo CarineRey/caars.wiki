@@ -52,16 +52,16 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
-We can now start the `Docker` container with the image `carinerey/amalgam`.
+We can now start the `Docker` container with the image `carinerey/amalgam_tuto`, which is the image `carinerey/amalgam` where we added 2 dependencies needed for this tutorial. (`sratoolkit` and the `Ensembl API`)
 
 ``` R
 # ON YOUR MACHINE
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
-# start the docker named carinerey/amalgam
+# start the docker named carinerey/amalgam_tuto
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash 
+docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam_tuto bash 
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
@@ -106,7 +106,7 @@ RNA-Seq data in Amalgam can be from one or multiple model or non-model species a
 
 #### 2.1.1.1. Download SRA archive in a directory named `$DATA_DIR`
 
-To get the test data, simply run in your `Docker` container:
+To get the test data, simply run in your `Docker` container terminal:
 
 ``` R
 # IN THE DOCKER CONTAINER
@@ -122,13 +122,7 @@ This dataset is just a subset of the SRA `SRR636918` archive. It is much enough 
 
 ##### 2.1.1.2. Install full data (if interested in reproducing the paper results)
 
-First, install `sratoolkit` by entering the command below:
-``` R
-mkdir -p $HOME/bin
-cd $HOME/bin
-wget "http://ftp-trace.ncbi.nlm.nih.gov/sra/sdk/2.8.2/sratoolkit.2.8.2-ubuntu64.tar.gz" && tar zxf sratoolkit.2.8.2-ubuntu64.tar.gz && rm sratoolkit.2.8.2-ubuntu64.tar.gz
-export PATH=$HOME/bin/sratoolkit.2.8.2-ubuntu64/bin/:$PATH
-```
+** Note that `sratoolkit` is already install in the** `carinerey/amalgam_tuto` **image but not in**  `carinerey/amalgam` **image . **
 
 Then, just download data:
 
@@ -138,17 +132,34 @@ mkdir -p $DATA_DIR
 # download data
 cd $DATA_DIR
 mkdir -p rna_seq
-SRR=SRR636918
+for SRR in SRR636918 SRR636917 SRR636916
+do
 
-##the whole archive
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
+## Download the whole archive $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 10 -N 20 $SRR
+
+done
 
 ```
 *Note that 2 files will be created for each archive.*
 
-We can rename the files:
+If you want to download just a subset of an archive you can use the  `-X`  and `-N` options of `fastq-dump`.
+For example:
+
+``` R
+for SRR in SRR636918 SRR636917 SRR636916
+do
+## Download a subset of the archive $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 200000 $SRR
+done
+```
+
+#### 2.1.1.3. Rename the RNA-Seq libraries files
+
+Now, we rename the files:
 
 ``` sh
+cd $DATA_DIR
 cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
@@ -222,22 +233,12 @@ If ever you wanted to use other gene families, you can also download them direct
 
 #### 2.1.3.1. Gene family downloading from Ensembl API
 
-First, install Ensembl API in your `Docker` container (just copy and paste the following lines; see [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API).
 
-``` R
-mkdir $HOME/bin && cd $HOME/bin
-mkdir -p api_ensembl && cd api_ensembl
-mkdir -p src && cd src
-git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/bioperl-live.git
-git clone https://github.com/Ensembl/ensembl-compara.git && git clone https://github.com/Ensembl/ensembl.git
-PERL5LIB=${PERL5LIB}:${PWD}/bioperl-live
-PERL5LIB=${PERL5LIB}:${PWD}/ensembl-compara/modules
-PERL5LIB=${PERL5LIB}:${PWD}/ensembl/modules
-sudo apt-get install -qy libdbi-perl liblist-moreutils-perl libdbd-mysql-perl
+** Note that the Ensembl API is already install in the** `carinerey/amalgam_tuto` **image but not in**  `carinerey/amalgam` **image . **
 
-```
+(See [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API.)
 
-Then, create a directory to keep the scripts.
+First, create a directory to keep the scripts.
 
 ``` R
 export SCRIPTS_DIR=$SHARED_DIR/scripts/
@@ -245,7 +246,7 @@ mkdir -p $SCRIPTS_DIR
 ```
 
 The script `Get_gene_family_compara.ok.pl` is available [here](scripts/Get_gene_family_compara.ok.pl).
-
+    
 ``` R
 cd $SCRIPTS_DIR
 wget https://github.com/CarineRey/amalgam/wiki/scripts/Get_gene_family_compara.ok.pl
@@ -253,11 +254,11 @@ wget https://github.com/CarineRey/amalgam/wiki/scripts/Get_gene_family_compara.o
 # To get given families
 cd $DATA_DIR
 
-perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136551,ENSGT00870000136549  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
+perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136551,ENSGT00870000136549  -g "Homo_sapiens" -o $DATA_DIR
 
 # To get all families as in the paper
 
-perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -r "Mus_musculus" -o $DATA_DIR
+perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -o $DATA_DIR
 ```
 
 After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species links (in `$DATA_DIR/Seq2SpTable`).
@@ -512,10 +513,6 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 
 ## TO DO LIST
 
-- [ ] Explain column 8, 9 and 10 (yes or No) in sample sheet file
-
-- [ ] Ensembl API not working?
-
 - [ ] Remove configuration in the output_dir
 
 - [ ] change `:` to `\t` in the `Sp2Seq_link/` dir
@@ -525,4 +522,10 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 - [ ] add sister sequence in the table in the `Sp2Seq_link/` dir
 
 - [ ] replace amalgam.bite by amalgam
+
+- [ ] Explain column 8, 9 and 10 (yes or No) in sample sheet file
+
+- [ ] Ensembl API not working? (It work with me, to test again)
+
+
 
