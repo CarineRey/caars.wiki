@@ -1,22 +1,30 @@
 
-   * [Installing Amalgam](#installing-amalgam)
-      * [Using Docker: the easy way (several seconds to a few minutes)](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
-   * [Running Amalgam: example on mouse test data](#running-amalgam-example-on-mouse-test-data)
-      * [Data acquisition](#data-acquisition)
-         * [Get RNA-Seq data](#get-rna-seq-data)
-         * [Prepare the sample sheet file describing RNA-Seq data](#prepare-the-sample-sheet-file-describing-rna-seq-data)
-         * [Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files](#prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-link-files)
-         * [Prepare the species tree file](#prepare-the-species-tree-file)
-      * [Running Amalgam](#running-amalgam)
-         * [Most frequent usage](#most-frequent-usage)
-         * [You made it! Now, how to interpret and use Amalgam output?](#you-made-it-now-how-to-interpret-and-use-amalgam-output)
-   * [Going further with Amalgam: playing around with Amalgam possibilities](#going-further-with-amalgam-playing-around-with-amalgam-possibilities)
-     
-      * [I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?](#i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-amalgam)
-      * [I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?](#i-want-to-use-amalgam-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
-      * [I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
-      * [In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#in-amalgam-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
-      * [I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#i-already-have-multiple-sequence-alignments-i-want-to-use-amalgam-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
+   * [1. Installing Amalgam](#1-installing-amalgam)
+      * [1.1 Using Docker: the easy way (several seconds to a few minutes)](#11-using-docker-the-easy-way-several-seconds-to-a-few-minutes)
+   * [2. Running Amalgam: example on mouse test data](#2-running-amalgam-example-on-mouse-test-data)
+      * [2.1. Data acquisition](#21-data-acquisition)
+         * [2.1.1. Get RNA-Seq data](#211-get-rna-seq-data)
+            * [2.1.1.1. Download SRA archive in a directory named $DATA_DIR](#2111-download-sra-archive-in-a-directory-named-data_dir)
+               * [2.1.1.2. Install full data (if interested in reproducing the paper results)](#2112-install-full-data-if-interested-in-reproducing-the-paper-results)
+         * [2.1.2. Prepare the sample sheet file describing RNA-Seq data](#212-prepare-the-sample-sheet-file-describing-rna-seq-data)
+         * [2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files](#213-prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-link-files)
+            * [2.1.3.1. Gene family downloading from Ensembl API](#2131-gene-family-downloading-from-ensembl-api)
+         * [2.1.4. Prepare the species tree file](#214-prepare-the-species-tree-file)
+      * [2.2. Running Amalgam](#22-running-amalgam)
+         * [2.2.1. Most frequent usage](#221-most-frequent-usage)
+            * [2.2.1.1. First step: check input files (OPTIONAL but highly recommended)](#2211-first-step-check-input-files-optional-but-highly-recommended)
+            * [2.2.1.2. Second step: run Amalgam](#2212-second-step-run-amalgam)
+         * [2.2.2. You made it! Now, how to interpret and use Amalgam output?](#222-you-made-it-now-how-to-interpret-and-use-amalgam-output)
+            * [2.2.2.1 What are the output files?](#2221-what-are-the-output-files)
+            * [2.2.2.2. How to use Amalgam results?](#2222-how-to-use-amalgam-results)
+            * [2.2.2.3. I used Docker to run Amalgam: can I exit the Docker container without losing my results? Where are the results on my local machine?](#2223-i-used-docker-to-run-amalgam-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
+   * [3. Going further with Amalgam: playing around with Amalgam possibilities](#3-going-further-with-amalgam-playing-around-with-amalgam-possibilities)
+      * [3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?](#31-i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-amalgam)
+      * [3.2. I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?](#32-i-want-to-use-amalgam-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
+      * [3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#33-i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
+      * [3.4. In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#34-in-amalgam-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
+      * [3.5. I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#35-i-already-have-multiple-sequence-alignments-i-want-to-use-amalgam-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
+
 
 ------
 
@@ -24,14 +32,13 @@ With Amalgam you can at the same time both assemble **and** annotate transcripts
 
 In this tutorial we will assemble and annotate a mouse test RNA-Seq dataset.
 
-# Installing Amalgam
+# 1. Installing Amalgam
 
-Amalgam uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all Amalgam dependencies; they all will be packaged within the Amalgam `Docker` image (*If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
+Amalgam uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all Amalgam dependencies; they all will be packaged within the Amalgam `Docker` image. Of course, you can also use Amalgam without `Docker`.
+
+## 1.1 Using Docker: the easy way (several seconds to a few minutes)
 
 If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
-
-
-## Using Docker: the easy way (several seconds to a few minutes)
 
 We will use the `Docker` image named `carinerey/amalgam`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where Amalgam and all its dependencies are already installed).
 
@@ -65,10 +72,22 @@ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SH
 
 Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_amalgam@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
 
-*(If you installed Amalgam without* `Docker`*, you remain on your local machine and must just *`export SHARED_DIR=$PWD`*.)*
 
 
-# Running Amalgam: example on mouse test data
+## 1.2. On your local machine (without Docker)
+
+If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md).
+
+* To follow the tutorial, after install Amalgam ans its dependencies, you must just have the export the environment variable* `$SHARED_DIR`*.*
+
+``` R
+# ON YOUR MACHINE
+mkdir /home/crey/working_dir/     # whatever directory
+cd /home/crey/working_dir/ 
+export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path to your working directory
+```
+
+# 2. Running Amalgam: example on mouse test data
 
 Now that installation is complete, we can run Amalgam. We first need to collect the input data. Amalgam needs as input 5 items (full description of each item is below):
 
@@ -79,13 +98,13 @@ Now that installation is complete, we can run Amalgam. We first need to collect 
 5.    a species tree file
 
 
-## Data acquisition
+## 2.1. Data acquisition
 
-### Get RNA-Seq data
+### 2.1.1. Get RNA-Seq data
 
 RNA-Seq data in Amalgam can be from one or multiple model or non-model species and can be single- or paired-end (stranded or not). Input files must be in `fastq` format. In this tutorial, we will use a subset of a paired-end unstranded RNA-Seq library from *Mus musculus* kidney (available in the [SRA database](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=search_seq_name) from [Fushan AA *et al.* (2015)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)):
 
-#### Download SRA archive in a directory named `$DATA_DIR`
+#### 2.1.1.1. Download SRA archive in a directory named `$DATA_DIR`
 
 To get the test data, simply run in your `Docker` container:
 
@@ -101,7 +120,7 @@ wget https://github.com/CarineRey/amalgam/wiki/data/rna_seq.tar.gz && tar xvzf r
 
 This dataset is just a subset of the SRA `SRR636918` archive. It is much enough for this tutorial. However, if you want to retrieve the full archive, you must use [`fastq-dump`](https://edwards.sdsu.edu/research/fastq-dump/) from `sra-toolkit`. *To reproduce the same analyses as in the paper, use in addition SRR636917 and SRR636916.*
 
-##### Install full data (if interested in reproducing the paper results)
+##### 2.1.1.2. Install full data (if interested in reproducing the paper results)
 
 First, install `sratoolkit` by entering the command below:
 ``` R
@@ -135,7 +154,7 @@ cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
 
 
-### Prepare the sample sheet file describing RNA-Seq data
+### 2.1.2. Prepare the sample sheet file describing RNA-Seq data
 
 This file contains the information describing RNA-Seq data and associates each sample file to some characteristics. This file is composed of 10 tab-delimited columns:
 
@@ -169,7 +188,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/data/sample_sheet.tsv
 ```
 
-### Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files
+### 2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files
 
 Here we retrieve the existing gene families that will be used in Amalgam. In this tutorial, we will use some gene families from the Ensembl Compara dataset (but in real life you can use other nucleotide level multispecies alignments, from public or in-house databases). To speed up the process, in this tutorial we subset the Compara dataset to keep only 13 Mammal representatives (we voluntary discarded mouse).
 
@@ -201,7 +220,7 @@ wget https://github.com/CarineRey/amalgam/wiki/data/Seq2SpTable.tar.gz && tar xv
 
 If ever you wanted to use other gene families, you can also download them directly from the Ensembl API using some scripts (see below). 
 
-#### Gene family downloading from Ensembl API
+#### 2.1.3.1. Gene family downloading from Ensembl API
 
 First, install Ensembl API in your `Docker` container (just copy and paste the following lines; see [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API).
 
@@ -243,7 +262,7 @@ perl $SCRIPTS_DIR/Get_gene_family_compara.ok.pl -s "Dasypus_novemcinctus,Loxodon
 
 After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species links (in `$DATA_DIR/Seq2SpTable`).
 
-### Prepare the species tree file
+### 2.1.4. Prepare the species tree file
 
 We finally need a last input file for Amalgam: the **species tree file**. Here, we get the Ensembl Compara species tree and we keep only 14 previous species (mouse included).
 
@@ -285,11 +304,11 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/amalgam/wiki/data/species.tree
 ```
 
-## Running Amalgam
+## 2.2. Running Amalgam
 
-### Most frequent usage
+### 2.2.1. Most frequent usage
 
-#### First step: check input files (OPTIONAL but highly recommended)
+#### 2.2.1.1. First step: check input files (OPTIONAL but highly recommended)
 
 Data verification can be useful in order to avoid running Amalgam for hours before getting a bug (*e. g.* because of misspelling of a file name).
 
@@ -304,7 +323,7 @@ amalgam_app.byte  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --
 *No error message should appear; if ever this happens, the error messages should guide you towards the problematic input file(s). If the problem persists, please contact me: carine.rey [at] ens-lyon.fr.*
 
 
-#### Second step: run Amalgam
+#### 2.2.1.2. Second step: run Amalgam
 
 You can now run Amalgam, hurrah! \\o/ This should take several minutes on your machine.
 
@@ -318,9 +337,9 @@ amalgam_app.byte  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --
 
 *Note that Amalgam "remembers" what has already been runned. In the directory where you launched Amalgam, a directory called* `_bistro` *has been built.* `_bistro` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by Amalgam.*
 
-### You made it! Now, how to interpret and use Amalgam output?
+### 2.2.2. You made it! Now, how to interpret and use Amalgam output?
 
-#### What are the output files?
+#### 2.2.2.1 What are the output files?
 
 
 Amalgam results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_bistro` directory (you don't need to access the `_bistro` directory but it must be in the shared directory between the `Docker` container and your local machine).
@@ -340,11 +359,11 @@ In the `outdir` you will find 4 directories. **All these directories are created
 
 *Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_bistro`* directory). This is not useful for the user.*
 
-#### How to use Amalgam results?
+#### 2.2.2.2. How to use Amalgam results?
 
 You've now finished the Amalgam "basic" tutorial. You reconstructed a mouse transcriptome from RNA-Seq data; in addition, these transcripts have been assigned to gene family alignments that you can use directly for comparative phylogenomic analyses. Finally, gene trees integrating your newly assembled transcripts are available for each family.
 
-#### I used Docker to run Amalgam: can I exit the Docker container without losing my results? Where are the results on my local machine?
+#### 2.2.2.3. I used Docker to run Amalgam: can I exit the Docker container without losing my results? Where are the results on my local machine?
 
 Don't worry, your results are on your machine too. They will be in the directory specified by the option `--outdir` (which is either the shared directory between your computer and the `Docker` container or one of its subdirectories). The `--outdir` directory does not contain the "real" results but rather links to the `_bistro` directory (where the "real" results are stored). If you wish to copy the `--outdir` directory, you must first get rid of these links. For example, use `cp -rL /home/crey/shared/outdir/ /home/crey/new/location/for/outdir`.
 
@@ -355,7 +374,7 @@ Don't worry, your results are on your machine too. They will be in the directory
 ---------------------------
 
 
-# Going further with Amalgam: playing around with Amalgam possibilities
+# 3. Going further with Amalgam: playing around with Amalgam possibilities
 
 The "basic" tutorial above concerns the typical use of Amalgam starting from only RNA-Seq data. However, one can already have an assembly or existing alignments on its local machine. Below are examples of Amalgam usage in these cases. We will use the environment and the data already used in the "basic" tutorial above.
 
@@ -365,7 +384,7 @@ The "basic" tutorial above concerns the typical use of Amalgam starting from onl
 
 
 
-### I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?
+### 3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use Amalgam?
 
 Yes, you can. If you don't have RNA-Seq data or simply don't want to use it, you can add your own transcriptome to multi-sequence alignments.
 
@@ -398,7 +417,7 @@ The next step is to run Amalgam, and you're done! The Amalgam output will be in 
 amalgam_app.byte --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
 ```
 
-### I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?
+### 3.2. I want to use Amalgam on my RNA-Seq data but I already have a transcriptome: can I use it?
 
 Providing a transcriptome assembly as long as RNA-Seq data will speed up Amalgam (compared to only RNA-Seq data) because the assembly process is included within Amalgam; this assembly step will thus be bypassed. It will also refine your transcriptome with the help of the RNA-Seq data during the assisted assembly step. 
 
@@ -434,7 +453,7 @@ amalgam_app.byte --outdir $OUTT_DIR/with_draft_transcriptomes --sample-sheet $DA
 ```
 
 
-### I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?
+### 3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?
 
 This is possible; it will bypass the standard assembly process. You still need RNA-Seq data. 
 
@@ -458,7 +477,7 @@ The next step is to run Amalgam, and you're done! The Amalgam output will be in 
 amalgam_app.byte --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
-### In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?
+### 3.4. In Amalgam documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?
 
 Here is an example sample sheet that you can use. The `species` column refers to the RNA-Seq data, and the `ref_species` column to the guide species. To use RNA-Seq data from multiple species as input, you must have as many rows as the species number. Guide species can be different for every input species. Each line is independent from the others, so the options `yes` or `no` in the `run_standard`, `path_assembly` and `run_apytram` columns can be combined.
 
@@ -471,7 +490,7 @@ ATT|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_t
 
 
 
-### I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome
+### 3.5. I already have multiple-sequence alignments; I want to use Amalgam tools to refine my alignments but I have neither RNA-Seq data nor transcriptome
 
 You just have to feed Amalgam with an empty sample sheet (only column names) and run Amalgam as usual (remind that your MSAs must be in a directory specified by the option `--alignment-dir`).
 
