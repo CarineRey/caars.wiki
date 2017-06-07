@@ -523,11 +523,11 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 
 ## TO DO LIST
 
-- [ ] Remove configuration in the output_dir
+- [X] Remove configuration in the output_dir
 
-- [ ] change `:` to `\t` in the `Sp2Seq_link/` dir
+- [X] change `:` to `\t` in the `Sp2Seq_link/` dir
 
-- [ ] split raw transcriptome by species
+- [X] split raw transcriptome by species
 
 - [ ] add sister sequence in the table in the `Sp2Seq_link/` dir
 
