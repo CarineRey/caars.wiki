@@ -1,5 +1,5 @@
 * [Preamble](#preamble)
-* [Quick start](#quick-start)
+* [How to use Amalgam?](#how-to-use-amalgam)
 * [Installing](#installing-amalgam)
    * [Using Docker](home#with-docker)
    * [From source (Without Docker)](#from-source)
@@ -56,7 +56,7 @@ Great! You just entered the `Docker` container. You can see that the prompter ju
 
 
 
-# Quick start
+# How to use Amalgam ?
 
 Go to the [Tutorial](Tutorial) page to have usage examples.
 
