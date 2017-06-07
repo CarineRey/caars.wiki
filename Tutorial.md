@@ -1,6 +1,7 @@
 
    * [1. Installing Amalgam](#1-installing-amalgam)
-      * [1.1 Using Docker: the easy way (several seconds to a few minutes)](#11-using-docker-the-easy-way-several-seconds-to-a-few-minutes)
+      * [1.1. Using Docker: the easy way (several seconds to a few minutes)](#11-using-docker-the-easy-way-several-seconds-to-a-few-minutes)
+      * [1.2. On your local machine (without docker)](#12-on-your-local-machine-without-docker)
    * [2. Running Amalgam: example on mouse test data](#2-running-amalgam-example-on-mouse-test-data)
       * [2.1. Data acquisition](#21-data-acquisition)
          * [2.1.1. Get RNA-Seq data](#211-get-rna-seq-data)
@@ -67,7 +68,7 @@ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SH
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
 
-*Please note that *`SHARED_DIR`* **must** contain an absolute path – as we did here. Indeed, Amalgam builds links with absolute path. These links will be broken if you don't use the same directory tree*.
+*Please note that* `SHARED_DIR` ***must** contain an absolute path – as we did here. Indeed, Amalgam builds links with absolute path. These links will be broken if you don't use the same directory tree*.
 
 
 Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_amalgam@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
@@ -76,9 +77,9 @@ Great! You just entered the `Docker` container. You can see that the prompter ju
 
 ## 1.2. On your local machine (without Docker)
 
-If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md).
+If you don't want to use `Docker` and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md).
 
-* To follow the tutorial, after install Amalgam ans its dependencies, you must just have the export the environment variable* `$SHARED_DIR`*.*
+*To follow the tutorial, after install Amalgam and its dependencies, you must just have the export the environment variable* `$SHARED_DIR` *.*
 
 ``` R
 # ON YOUR MACHINE
