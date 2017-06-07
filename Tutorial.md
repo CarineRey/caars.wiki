@@ -337,29 +337,38 @@ amalgam_app.byte  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --
 
 **For more information on Amalgam options, run** `amalgam_app.byte -h`**.**
 
-*Note that Amalgam "remembers" what has already been runned. In the directory where you launched Amalgam, a directory called* `_bistro` *has been built.* `_bistro` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by Amalgam.*
+*Note that Amalgam "remembers" what has already been runned. In the directory where you launched Amalgam, a directory called* `_AmalgamCache` *has been built.* `_AmalgamCache` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by Amalgam.*
 
 ### 2.2.2. You made it! Now, how to interpret and use Amalgam output?
 
 #### 2.2.2.1 What are the output files?
 
 
-Amalgam results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_bistro` directory (you don't need to access the `_bistro` directory but it must be in the shared directory between the `Docker` container and your local machine).
+Amalgam results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_AmalgamCache` directory (you don't need to access the `_AmalgamCache` directory but it must be in the shared directory between the `Docker` container and your local machine).
 
-In the `outdir` you will find 4 directories. **All these directories are created at the very end of the Amalgam process. Hence, do not worry if no file appears in the output wehn launching Amalgam.** Only 3 output directories can be of interest for the user.
+In the `outdir` you will find 4 directories and 2 files. **All these directories are created at the very end of the Amalgam process. Hence, do not worry if no file appears in the output whan launching Amalgam.** Only 3 output directories can be of interest for the user.
+
+* Files:
+
+1. `all_fam.seq2sp.tsv`: links between sequence names and species (for all families). Can be the input of a next Amalgam run.
+
+2. `families.txt`: all families us in this Amalgam run.
+
+* Directories:
 
 1. `assembly_results_by_fam`: contains several subdirectories, each containing the results for each gene family:
-      a.  `MSA_out`: final MSAs (by family)
-      b.  `GeneTreeReconciled_out`: final reconciled gene trees (by family)
-      c.  `GeneTree_out`: final gene trees before reconciliation (by family)
-      d.  `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
-      e.  `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
-      f.  `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
-      g.  `Sp2Seq_out`: links between sequence names and species (by family)
+
+     * a. `MSA_out`: final MSAs (by family)
+     * b. `GeneTreeReconciled_out`: final reconciled gene trees (by family)
+     * c. `GeneTree_out`: final gene trees before reconciliation (by family)
+     * d. `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
+     * e. `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
+     * f. `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
+
 2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
 3. `assembly_results_only_seq`: contains all sequences reconstructed by Amalgam (concatenated in a single file) and a table with the annotation by family
 
-*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_bistro`* directory). This is not useful for the user.*
+*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_AmalgamCache`* directory). This is not useful for the user.*
 
 #### 2.2.2.2. How to use Amalgam results?
 
@@ -367,7 +376,7 @@ You've now finished the Amalgam "basic" tutorial. You reconstructed a mouse tran
 
 #### 2.2.2.3. I used Docker to run Amalgam: can I exit the Docker container without losing my results? Where are the results on my local machine?
 
-Don't worry, your results are on your machine too. They will be in the directory specified by the option `--outdir` (which is either the shared directory between your computer and the `Docker` container or one of its subdirectories). The `--outdir` directory does not contain the "real" results but rather links to the `_bistro` directory (where the "real" results are stored). If you wish to copy the `--outdir` directory, you must first get rid of these links. For example, use `cp -rL /home/crey/shared/outdir/ /home/crey/new/location/for/outdir`.
+Don't worry, your results are on your machine too. They will be in the directory specified by the option `--outdir` (which is either the shared directory between your computer and the `Docker` container or one of its subdirectories). The `--outdir` directory does not contain the "real" results but rather links to the `_AmalgamCache` directory (where the "real" results are stored). If you wish to copy the `--outdir` directory, you must first get rid of these links. For example, use `cp -rL /home/crey/shared/outdir/ /home/crey/new/location/for/outdir`.
 
 
 
