@@ -6,7 +6,7 @@
       * [2.1. Data acquisition](#21-data-acquisition)
          * [2.1.1. Get RNA-Seq data](#211-get-rna-seq-data)
             * [2.1.1.1. Download SRA archive in a directory named $DATA_DIR](#2111-download-sra-archive-in-a-directory-named-data_dir)
-               * [2.1.1.2. Install full data (if interested in reproducing the paper results)](#2112-install-full-data-if-interested-in-reproducing-the-paper-results)
+            * [2.1.1.2. Install full data (if interested in reproducing the paper results)](#2112-install-full-data-if-interested-in-reproducing-the-paper-results)
          * [2.1.2. Prepare the sample sheet file describing RNA-Seq data](#212-prepare-the-sample-sheet-file-describing-rna-seq-data)
          * [2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files](#213-prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-link-files)
             * [2.1.3.1. Gene family downloading from Ensembl API](#2131-gene-family-downloading-from-ensembl-api)
