@@ -1,7 +1,7 @@
 * [Preamble](#preamble)
 * [How to use Amalgam?](#how-to-use-amalgam)
 * [Installing](#installing-amalgam)
-   * [Using Docker](home#with-docker)
+   * [Using Docker](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
    * [From source (Without Docker)](#from-source)
 * [How does Amalgam  work?](#how-does-amalgam-work)
    * [Graphical representation of what amalgam does](#amalgam-overview)
@@ -56,11 +56,11 @@ Great! You just entered the `Docker` container. You can see that the prompter ju
 
 
 
-# How to use Amalgam ?
+# How to use Amalgam?
 
 Go to the [Tutorial](Tutorial) page to have usage examples.
 
-# How does amalgam work ?
+# How does amalgam work?
 
 ## Amalgam overview
 [[pipeline_fig_wiki.png]]
