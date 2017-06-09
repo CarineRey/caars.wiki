@@ -65,7 +65,28 @@ Go to the [Tutorial](Tutorial) page to have usage examples.
 ## Amalgam overview
 [[pipeline_fig_wiki.png]]
 
-More detailed implementation can be found [here](Detailed-implementation-not-ok)
+**Figure 1: Amalgam overview.**
+
+Representation of the major steps of Amalgam:
+
+* Steps 1-4 group prerequisite computations.
+
+    1. If no draft transcriptome is given in input, RNA-Seq data are _de novo_ assembled into coding sequences and coding sequences are parsed to remove 5' and 3' UTR.
+    2. Transcriptomes from guide species are extracted from input MSAs to form guide transcriptomes.
+    3. Transcripts from the draft transcriptome are associated to the corresponding gene families by best hit using guide transcriptomes as reference.
+    
+* Steps 5-10 group computation made for each family:
+
+    4. RNA-Seq reads are clustered and formated in a database.
+    5. Transcripts are assembled again with an assisted and iterative method (Apytram). At the first iteration, genes from the guide species and target transcripts from the draft transcriptome corresponding to this family are used as bait sequences to fish reads in the reads database. Mate reads are used to enlarge this batch of reads. Reads are then _de novo_ assembled, and a new iteration can begin with the reconstructed sequences as baits. 
+    6. Coding sequences from both assemblies are added to the existing gene family alignments.
+    7. A primary gene tree is obtained for the family.
+    8. Redundancy is removed by merging sequences from the same species when appropriate. Then, sequences (from target species) with a low alignment on their sister sequences (from guide or helper species) can be discarded (Not shown). A gene tree is calculated again to take into account potential changes.
+    9. The species tree and the gene family tree are used jointly to infer a more likely tree (reconciled tree) placing gene losses and duplications along the gene family tree.
+
+----
+
+More detailed implementation can be found [here](detailed-implementation)
 
 
 
