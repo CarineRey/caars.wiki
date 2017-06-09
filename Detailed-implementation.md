@@ -1,9 +1,11 @@
 # Implementation
 
-[!Figure 1][[pipeline_fig_wiki.png]]
+![](https://github.com/CarineRey/amalgam/wiki/pipeline_fig_wiki.png | width=100)
 
 
+----
 **Figure 1: Amalgam overview.**
+
 
 Representation of the major steps of Amalgam:
 
@@ -33,7 +35,7 @@ Beside, as target species may belong to different taxonomic groups, it is theref
 Amalgam is organized in two major stages. The first one aims to set up all common things required in the second stage, which is the execution in parallel of a series of steps for each gene family.
 First, Amalgam  performs a _de novo_ assembly using the commonly used program Trinity (Grabherr et al., 2011).
 The _de novo_ assembled transcripts are then attributed by sequence similarity to gene families.
-Secondly, independently for each gene family, Amalgam  performs another assembly assisted by sequences from the guide species and _de novo_ assembled transcripts. This latter assembly is performed by our in-house software Apytram (Rey et al., 2017), a multi-species implementation of the TRAM (Johnson et al., 2013). Importantly Apytram is able to deal with several RNA-Seq samples simultaneously, which improves on the initial implementation (Allen et al. 2015).
+Secondly, independently for each gene family, Amalgam  performs another assembly assisted by sequences from the guide species and _de novo_ assembled transcripts. This latter assembly is performed by our in-house software Apytram (Rey et al., 2017) (https://github.com/Carinerey/apytram) , a multi-species implementation of the TRAM (Johnson et al., 2013). Importantly Apytram is able to deal with several RNA-Seq samples simultaneously, which improves on the initial implementation (Allen et al. 2015).
 Transcripts from both _de novo_ and assisted assemblies are integrated into the MSAs. 
 At this step, gene families typically include redundant transcripts, which can be alternative transcripts of the same gene at the same locus, or identical transcripts that have been assembled independently by the two methods.
 We remove this redundancy with a step, in which gene trees are reconstructed using a fast method (FastTree, (Price et al., 2009)), and are used to merge redundant transcripts from the MSAs.
@@ -51,7 +53,7 @@ Amalgam needs to collect, for each gene family, bait sequences for the following
 If the user does not provide a draft assembly, it is built _de novo_ by Amalgam  (Fig1.1).
 RNA-Seq data are first normalized, which means highly repetitive reads are discarded using a plugin of Trinity, `read\_normalization.pl` slightly modified to keep paired reads without mate.
 This modification allows concatenating paired-end and single-end RNA-Seq data.
-Then, RNA-Seq data are _de novo_ assembled with Trinity (default parameters) and  coding sequences (CDS) are extracted by \texttt{Transdecoder} (v3.0.1,  `-m 50` (minimal peptide length) and `--retain\_long\_orfs 150`) (\href{http://transdecoder.github.io}{http://transdecoder.github.io}).\\
+Then, RNA-Seq data are _de novo_ assembled with Trinity (default parameters) and  coding sequences (CDS) are extracted by \texttt{Transdecoder} (v3.0.1,  `-m 50` (minimal peptide length) and `--retain\_long\_orfs 150`) (http://transdecoder.github.io).
 
 ### 1.2 Assignment of draft transcripts to gene families.
 
@@ -65,9 +67,9 @@ This multiple association is useful because several fragments of the same transc
 
 ## 2. Assembly refinement and annotation for each gene family
 
-### 2.1 Assisted transcript assembly with \apytram.
+### 2.1 Assisted transcript assembly with Apytram.
 
-RNA-Seq data are also assembled by Apytram (Fig1.5, Fig. \ref{apytram}).
+RNA-Seq data are also assembled by Apytram (Fig 1.5).
 
 With this method, transcript assembly is made independently for each gene family based on reads likely to come from genes belonging to that family.
 Those reads are selected using BLAST (Camacho et al., 2009). As BLAST requires a lot of time to search big databases, we first reduce the size of read databases.
@@ -76,7 +78,7 @@ For this reason, `CD-Hit-overlap`~(Fu et al., 2012) is first used to cluster ove
 Bait sequences previously collected (Fig1.3) are used to engage the iterative process of the assisted assembly. One iteration contains three steps: (step 1) align the bait sequence(s) on the reads database; (step 2) keep the reads that align with the bait sequence(s) (`evalue < 1e-10`); retrieve reads coming from the same `CD-Hit-overlap` cluster (and their mates for paired RNA-Seq data); (step 3) _de novo_ assemble those reads into transcripts. If transcripts are longer than the previous alignment, they are used as new bait sequence(s) for the next iteration, otherwise the iterative process ends.
 Apytram benefits from paired-end libraries but can also work with single-end data.
 
-The transcripts returned by Apytram are then parsed by `Transdecoder` (\href{http://transdecoder.github.io}{http://transdecoder.github.io}) (v3.0.1, `-m 20` (minimal peptide length) `--single\_best\_orf -S` (only plus strand) `--retain\_long\_orfs 150`) to extract CDSs.\\
+The transcripts returned by Apytram are then parsed by `Transdecoder` (http://transdecoder.github.io) (v3.0.1, `-m 20` (minimal peptide length) `--single\_best\_orf -S` (only plus strand) `--retain\_long\_orfs 150`) to extract CDSs.\\
 
 ### 2.2 Assignment of assembled transcripts to gene families.
 
@@ -95,7 +97,7 @@ We chose to remove all those types of redundancy.
 For this, CDSs from both assembly methods are added to the MSA identified at the previous step and aligned using `Mafft` (Katoh et al., 2014) (Fig1.6).
 Here a new iterative process is started.
 First the MSA is used to infer a phylogenetic tree with `FastTree` (Price et al., 2009) with the `-gtr` option.
-Second, Amalgam  merges sequences in the MSA if they are monophyletic in the gene tree using `Phylomerge` (Boussau, 2017). 
+Second, Amalgam  merges sequences in the MSA if they are monophyletic in the gene tree using `Phylomerge` (Boussau, 2017) (https://github.com/Boussau/phylomerge). 
 Phylomerge can rearrange the gene tree (option `rearrangeTree=True`) on branches that are not supported with a high support value (option \texttt{bootstrap=0.8}) to group sequences coming from the same species into monophyletic groups. 
 Then it merges those sequences together (options `method=merge deletion=taxon`).
 The process consisting of inferring the tree and merging monophyletic transcripts from the same species is repeated on the new MSA with merged sequences until no new merges occur.
@@ -128,22 +130,22 @@ For ease of deployment, users do not need to install all external dependencies a
     > Boussau, B. et al. (2013). Genome-scale coestimation of species and gene trees.
 Genome Research, 23(2), 323–330.
 * Boussau, 2017 
-     > Phylomerge
+     > Phylomerge (https://github.com/Boussau/phylomerge)
 * Camacho et al., 2009
     > Camacho, C. et al. (2009). BLAST+: architecture and applications. BMC bioinformatics, 10, 421.
+* Fu et al., 2012
+    > Fu, L. et al. (2012). CD-HIT: accelerated for clustering the next-generation sequencing data. Bioinformatics, 28(23), 3150–3152.
 * Grabherr et al., 2011
     > Grabherr, M. G. et al. (2011). Full-length transcriptome assembly from RNA-Seq data without a reference genome. Nature biotechnology, 29(7), 644–52.
 * Johnson et al., 2013
     > Johnson, K. P. et al. (2013). Next-generation phylogenomics using a Target Restricted Assembly Method. Molecular Phylogenetics and Evolution, 66(1), 417–422.
+* Leipzig, 2016
+    > Leipzig, J. (2016). A review of bioinformatic pipeline frameworks. Briefings in bioinformatics.
+* Katoh et al., 2014
+    > Katoh, K. and Standley, D. M. (2014). MAFFT: Iterative refinement and additional methods. Methods in Molecular Biology, 1079, 131–146.
+* Noutahi et al., 2016
+    > Noutahi, E. et al. (2016). Efficient gene tree correction guided by genome evolution. PLoS ONE, 11(8).
 * Price et al, 2009
     > Price, M. N. et al. (2009). Fasttree: Computing large minimum evolution trees with profiles instead of a distance matrix. Molecular Biology and Evolution, 26(7), 1641–1650.
 * Rey et al, 2017
-    > Rey, C. et al. (2017). Carinerey/apytram: apytram v1.1, doi:10.5281/zenodo.804416.
-* Fu et al., 2012
-    > Fu, L. et al. (2012). CD-HIT: accelerated for clustering the next-generation sequencing data. Bioinformatics, 28(23), 3150–3152.
-* Katoh et al., 2014
-
-* Noutahi et al., 2016
-
-* Leipzig, 2016
-    > Leipzig, J. (2016). A review of bioinformatic pipeline frameworks. Briefings in bioinformatics.
+    > Rey, C. et al. (2017). Carinerey/apytram: apytram v1.1, doi:10.5281/zenodo.804416. (https://github.com/Carinerey/apytram)
