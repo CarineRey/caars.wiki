@@ -103,7 +103,7 @@ Now that installation is complete, we can run Amalgam. We first need to collect 
 
 ### 2.1.1. Get RNA-Seq data
 
-RNA-Seq data in Amalgam can be from one or multiple model or non-model species and can be single- or paired-end (stranded or not). Input files must be in `fastq` format. In this tutorial, we will use a subset of a paired-end unstranded RNA-Seq library from *Mus musculus* kidney (available in the [SRA database](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=search_seq_name) from [Fushan AA *et al.* (2015)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)):
+RNA-Seq data in Amalgam can be from one or multiple model or non-model species and can be single- or paired-end (stranded or not). Input files must be in `fastq` or `fasta` format. In this tutorial, we will use a subset of a paired-end unstranded RNA-Seq library from *Mus musculus* kidney (available in the [SRA database](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=search_seq_name) from [Fushan AA *et al.* (2015)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)):
 
 #### 2.1.1.1. Download SRA archive in a directory named `$DATA_DIR`
 
@@ -173,9 +173,9 @@ This file contains the information describing RNA-Seq data and associates each s
 1.  **Sample ID:** a unique identifier describing the sample (such as `AMM` for **A**malgam _**M**us_ _**M**usculus_). This will be the prefix of all sequences.
 2.  **Sample species name** (here, `Mus_musculus`)
 3.  **Reference species name:** Guide species to annotate the sample (if several, separated by comma) (here, `Homo_sapiens`)
-4.   **Path for a SE RNA-Seq run:** `/path/to/my/SE/single.fastq` (if PE data write: `-`)
-5.   **Path for a PE RNA-Seq run:** `/path/to/my/PE/data.R1.fastq` (if SE data write: `-`)
-6.   **Path for a PE RNA-Seq run:** `/path/to/my/PE/data.R2.fastq` (if SE data write: `-`)
+4.   **Path for a SE RNA-Seq file:** `/path/to/my/SE/single.fastq` or `/path/to/my/SE/single.fasta`  (if PE data write: `-`). Format are automatically detected, used extension in `.fasta`, `.fa`, `.fastq` or `.fq`.
+5.   **Path for a left PE RNA-Seq file:** `/path/to/my/PE/data.R1.fastq` or `/path/to/my/PE/data.R1.fasta` (if SE data write: `-`). Format are automatically detected, used extension in `.fasta`, `.fa`, `.fastq` or `.fq`.
+6.   **Path for a right PE RNA-Seq file:** `/path/to/my/PE/data.R2.fastq` or `/path/to/my/PE/data.R2.fasta` (if SE data write: `-`). Format are automatically detected, used extension in `.fasta`, `.fa`, `.fastq` or `.fq`.
 7.   **Strand and type of the RNA-Seq run:** `F`,`R`,`RF`,`FR`,`US`or `UP` 
      * `US`/`UP`: unstranded SE/PE
      * `F`/`R`: SE stranded Forward/Reverse
@@ -188,7 +188,7 @@ This file contains the information describing RNA-Seq data and associates each s
 
 Here is an example table:
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
@@ -410,7 +410,7 @@ Note that `draft_transcriptomes.fa` sequences must be **CDSs**. UTRs will not be
 
 Here is the associated sample sheet to this transcriptome (you might have to adapt this to your data). 
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens	|-	|-	|-	|-	|yes	| /home/crey/shared/data/draft_transcriptomes.fa	|no
 
@@ -445,7 +445,7 @@ wget https://github.com/CarineRey/amalgam/wiki/data/draft_transcriptomes.fa
 
 Here is the associated sample sheet to this transcriptome (you might have to adapt this to your data). 
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens	|-	| /home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptomes.fa	|yes
 
@@ -470,7 +470,7 @@ This is possible; it will bypass the standard assembly process. You still need R
 
 Here is the sample sheet that you must use (note a `no` in the `run_standard` column)
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
 
@@ -493,7 +493,7 @@ amalgam_app.byte --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample
 Here is an example sample sheet that you can use. The `species` column refers to the RNA-Seq data, and the `ref_species` column to the guide species. To use RNA-Seq data from multiple species as input, you must have as many rows as the species number. Guide species can be different for every input species. Each line is independent from the others, so the options `yes` or `no` in the `run_standard`, `path_assembly` and `run_apytram` columns can be combined.
 
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 AMM	|Mus_musculus	|Homo_sapiens,Cavia_porcellus	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 ATT|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_1.fq	|/home/crey/shared/data/rna_seq/Tursiops_truncatus_2.fq	|UP	|**no**	| -	|yes
@@ -505,7 +505,7 @@ ATT|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_t
 
 You just have to feed Amalgam with an empty sample sheet (only column names) and run Amalgam as usual (remind that your MSAs must be in a directory specified by the option `--alignment-dir`).
 
-id	|species	|ref_species	|path_fastq_single	|path_fastq_left	|path_fastq_right	|orientation	|run_standard	|path_assembly	|run_apytram
+id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
 
 You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it in $DATA_DIR
@@ -529,7 +529,7 @@ amalgam_app.byte --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_shee
 
 - [X] split raw transcriptome by species
 
-- [ ] add sister sequence in the table in the `Sp2Seq_link/` dir
+- [X] add sister sequence in the table in the `Sp2Seq_link/` dir
 
 - [ ] replace amalgam.bite by amalgam
 
