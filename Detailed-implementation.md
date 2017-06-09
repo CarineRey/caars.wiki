@@ -1,6 +1,6 @@
 # Implementation
 
-![](https://github.com/CarineRey/amalgam/wiki/pipeline_fig_wiki.png | width=100)
+![](https://github.com/CarineRey/amalgam/wiki/pipeline_fig_wiki.png)
 
 
 ----
