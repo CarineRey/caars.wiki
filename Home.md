@@ -5,6 +5,8 @@
    * [From source (Without Docker)](#from-source)
 * [How does Amalgam  work?](#how-does-amalgam-work)
    * [Graphical representation of what amalgam does](#amalgam-overview)
+   * [Amalgam overview](#amalgam-overview)
+   * [Detailed implementation](detailed-implementation)
 
 
 # Preamble
@@ -63,6 +65,7 @@ Go to the [Tutorial](Tutorial) page to have usage examples.
 # How does amalgam work?
 
 ## Amalgam overview
+
 [[pipeline_fig_wiki.png]]
 
 **Figure 1: Amalgam overview.**
