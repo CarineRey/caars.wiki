@@ -5,6 +5,9 @@
    * [From source (Without Docker)](#from-source)
 * [How does CAARS  work?](#how-does-caars-work)
    * [Graphical representation of what caars does](#caars-overview)
+   * [CAARS overview](#caars-overview)
+   * [Detailed implementation](detailed-implementation)
+
 
 
 # Preamble
@@ -62,7 +65,11 @@ Go to the [Tutorial](Tutorial) page to have usage examples.
 
 # How does CAARS work?
 
+
 ## CAARS overview
+
+
+
 [[pipeline_fig_wiki.png]]
 
 **Figure 1: CAARS overview.**
