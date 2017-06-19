@@ -1,26 +1,26 @@
 * [Preamble](#preamble)
-* [How to use Amalgam?](#how-to-use-amalgam)
-* [Installing](#installing-amalgam)
+* [How to use CAARS?](#how-to-use-caars)
+* [Installing](#installing-caars)
    * [Using Docker](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
    * [From source (Without Docker)](#from-source)
-* [How does Amalgam  work?](#how-does-amalgam-work)
-   * [Graphical representation of what amalgam does](#amalgam-overview)
+* [How does CAARS  work?](#how-does-caars-work)
+   * [Graphical representation of what caars does](#caars-overview)
 
 
 # Preamble
 
-With Amalgam you can at the same time both assemble **and** annotate transcripts. The assembly is facilitated by using guide taxa (*i. e.* sister species that can be highly divergent). The transcripts are then inserted in user-provided multi-species alignments. Gene trees are subsequently inferred and the annotation is performed using the phylogenetic information in the trees.
+With CAARS you can at the same time both assemble **and** annotate transcripts. The assembly is facilitated by using guide taxa (*i. e.* sister species that can be highly divergent). The transcripts are then inserted in user-provided multi-species alignments. Gene trees are subsequently inferred and the annotation is performed using the phylogenetic information in the trees.
 
-# Installing Amalgam
+# Installing CAARS
 
-Amalgam uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all Amalgam dependencies; they all will be packaged within the Amalgam `Docker` image (*If you don't want to use* `Docker` *and prefer to install Amalgam from source, follow [these instructions](https://github.com/CarineRey/amalgam/blob/master/INSTALL.md)*).
+CAARS uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all CAARS dependencies; they all will be packaged within the CAARS `Docker` image (*If you don't want to use* `Docker` *and prefer to install CAARS from source, follow [these instructions](https://github.com/CarineRey/caars/blob/master/INSTALL.md)*).
 
 If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
 
 
 ## Using Docker: the easy way (several seconds to a few minutes)
 
-We will use the `Docker` image named `carinerey/amalgam`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where Amalgam and all its dependencies are already installed).
+We will use the `Docker` image named `carinerey/CAARS`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where CAARS and all its dependencies are already installed).
 
 In order to interact with the `Docker` container environment, you first need to create a shared directory on your machine (that will be used for the interaction between the `Docker` container and your machine).
 
@@ -32,42 +32,42 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
-We can now start the `Docker` container with the image `carinerey/amalgam`.
+We can now start the `Docker` container with the image `carinerey/CAARS`.
 
 ``` R
 # ON YOUR MACHINE
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
-# start the docker named carinerey/amalgam
+# start the docker named carinerey/CAARS
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/amalgam bash 
+docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/CAARS bash 
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
 
-*Please note that *`SHARED_DIR`* **must** contain an absolute path – as we did here. Indeed, Amalgam builds links with absolute path. These links will be broken if you don't use the same directory tree*.
+*Please note that *`SHARED_DIR`* **must** contain an absolute path – as we did here. Indeed, CAARS builds links with absolute path. These links will be broken if you don't use the same directory tree*.
 
 
-Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_amalgam@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
+Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_caars@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
 
-*(If you installed Amalgam without* `Docker`*, you remain on your local machine and must just *`export SHARED_DIR=$PWD`*.)*
+*(If you installed CAARS without* `Docker`*, you remain on your local machine and must just *`export SHARED_DIR=$PWD`*.)*
 
 
 
-# How to use Amalgam?
+# How to use CAARS?
 
 Go to the [Tutorial](Tutorial) page to have usage examples.
 
-# How does amalgam work?
+# How does CAARS work?
 
-## Amalgam overview
+## CAARS overview
 [[pipeline_fig_wiki.png]]
 
-**Figure 1: Amalgam overview.**
+**Figure 1: CAARS overview.**
 
-Representation of the major steps of Amalgam:
+Representation of the major steps of CAARS:
 
 * Steps 1-4 group prerequisite computations.
 

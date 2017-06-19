@@ -3,9 +3,9 @@
 [!Figure 1][[pipeline_fig_wiki.png]]
 
 
-**Figure 1: Amalgam overview.**
+**Figure 1: CAARS overview.**
 
-Representation of the major steps of Amalgam:
+Representation of the major steps of CAARS:
 
 * Steps 1-4 group prerequisite computations.
 
@@ -24,38 +24,38 @@ Representation of the major steps of Amalgam:
 
 ----
 
-The general structure of Amalgam is illustrated in the Figure above.
-As input Amalgam requires data from three types of species: the species whose transcriptomes need to be assembled, which we call target species, the species with transcriptomes serving as reference for assembly and annotation, which we call guide species, and the species with already assembled transcriptomes added to improve the resolution of the gene trees in the pipeline, which we call helper species. 
-More particularly, Amalgam requires MSAs corresponding to gene families containing sequences from guide and helper species, a rooted species tree with all the species, raw RNA-Seq data for the target species and the link between each target species and on the one hand with its set of guide species and on the other hand with its set of raw RNA-Seq data (Fig. \ref{fig:00} top). 
+The general structure of CAARS is illustrated in the Figure above.
+As input CAARS requires data from three types of species: the species whose transcriptomes need to be assembled, which we call target species, the species with transcriptomes serving as reference for assembly and annotation, which we call guide species, and the species with already assembled transcriptomes added to improve the resolution of the gene trees in the pipeline, which we call helper species. 
+More particularly, CAARS requires MSAs corresponding to gene families containing sequences from guide and helper species, a rooted species tree with all the species, raw RNA-Seq data for the target species and the link between each target species and on the one hand with its set of guide species and on the other hand with its set of raw RNA-Seq data (Fig. \ref{fig:00} top). 
 Indeed, a target species can have different kinds of RNA-Seq data (paired or single end, stranded or not).
 Beside, as target species may belong to different taxonomic groups, it is therefore relevant to adapt guide species for each target species.\\
 
-Amalgam is organized in two major stages. The first one aims to set up all common things required in the second stage, which is the execution in parallel of a series of steps for each gene family.
-First, Amalgam  performs a _de novo_ assembly using the commonly used program Trinity (Grabherr et al., 2011).
+CAARS is organized in two major stages. The first one aims to set up all common things required in the second stage, which is the execution in parallel of a series of steps for each gene family.
+First, CAARS  performs a _de novo_ assembly using the commonly used program Trinity (Grabherr et al., 2011).
 The _de novo_ assembled transcripts are then attributed by sequence similarity to gene families.
-Secondly, independently for each gene family, Amalgam  performs another assembly assisted by sequences from the guide species and _de novo_ assembled transcripts. This latter assembly is performed by our in-house software Apytram (Rey et al., 2017), a multi-species implementation of the TRAM (Johnson et al., 2013). Importantly Apytram is able to deal with several RNA-Seq samples simultaneously, which improves on the initial implementation (Allen et al. 2015).
+Secondly, independently for each gene family, CAARS  performs another assembly assisted by sequences from the guide species and _de novo_ assembled transcripts. This latter assembly is performed by our in-house software Apytram (Rey et al., 2017), a multi-species implementation of the TRAM (Johnson et al., 2013). Importantly Apytram is able to deal with several RNA-Seq samples simultaneously, which improves on the initial implementation (Allen et al. 2015).
 Transcripts from both _de novo_ and assisted assemblies are integrated into the MSAs. 
 At this step, gene families typically include redundant transcripts, which can be alternative transcripts of the same gene at the same locus, or identical transcripts that have been assembled independently by the two methods.
 We remove this redundancy with a step, in which gene trees are reconstructed using a fast method (FastTree, (Price et al., 2009)), and are used to merge redundant transcripts from the MSAs.
 Partial sequences may be sorted out based on their alignment to their sister sequence in the tree.
 Then, accurate gene trees are inferred using a phylogenetic pipeline that uses the information coming from both the alignments and the species tree (Boussau et al., 2013) and identifies events of gene duplication and loss in a reconciliation step. 
 Orthology and paralogy relationships are naturally deduced from the reconciled gene trees, which allows annotating the novel transcripts.
-Because Amalgam  grounds assembly and annotation on several guide-species at the same time, and not on a single one, it is robust to species-specific gene duplications or losses in the guide transcriptomes.
+Because CAARS  grounds assembly and annotation on several guide-species at the same time, and not on a single one, it is robust to species-specific gene duplications or losses in the guide transcriptomes.
 
 ## 1. Prerequisites computation: draft assembly building and dispatching.
 
-Amalgam needs to collect, for each gene family, bait sequences for the following assisted assembly from all target species but also from the guide species.
+CAARS needs to collect, for each gene family, bait sequences for the following assisted assembly from all target species but also from the guide species.
 
 ### 1.1 Draft assembly with Trinity.
 
-If the user does not provide a draft assembly, it is built _de novo_ by Amalgam  (Fig1.1).
+If the user does not provide a draft assembly, it is built _de novo_ by CAARS  (Fig1.1).
 RNA-Seq data are first normalized, which means highly repetitive reads are discarded using a plugin of Trinity, `read\_normalization.pl` slightly modified to keep paired reads without mate.
 This modification allows concatenating paired-end and single-end RNA-Seq data.
 Then, RNA-Seq data are _de novo_ assembled with Trinity (default parameters) and  coding sequences (CDS) are extracted by \texttt{Transdecoder} (v3.0.1,  `-m 50` (minimal peptide length) and `--retain\_long\_orfs 150`) (\href{http://transdecoder.github.io}{http://transdecoder.github.io}).\\
 
 ### 1.2 Assignment of draft transcripts to gene families.
 
-For each guide species, Amalgam  builds a guide transcriptome containing all their sequences extracted from MSAs (Fig. \ref{fig:00}.2).
+For each guide species, CAARS  builds a guide transcriptome containing all their sequences extracted from MSAs (Fig. \ref{fig:00}.2).
 Transcripts from the target draft assemblies are dispatched into gene families by the following protocol.
 All transcripts of a given target draft assembly are aligned using BLAST against all transcriptomes of the guide species to which it is associated. 
 Then, transcripts are first associated to a given gene from one of its guide species if their BLAST score is above 90\% of the maximum score obtained for this gene. 
@@ -91,11 +91,11 @@ In most cases, our rules ensure that distant homologs are not included in the fa
 In many cases, CDSs reconstructed by both assembly methods may be identical.
 In other cases, the reconstructed CDSs may correspond to distinct fragments of the same gene, or different splice variants. 
 We chose to remove all those types of redundancy.
-%Amalgam must then remove redundancy contained in CDS reconstructed by both assembly methods.
+%CAARS must then remove redundancy contained in CDS reconstructed by both assembly methods.
 For this, CDSs from both assembly methods are added to the MSA identified at the previous step and aligned using `Mafft` (Katoh et al., 2014) (Fig1.6).
 Here a new iterative process is started.
 First the MSA is used to infer a phylogenetic tree with `FastTree` (Price et al., 2009) with the `-gtr` option.
-Second, Amalgam  merges sequences in the MSA if they are monophyletic in the gene tree using `Phylomerge` (Boussau, 2017). 
+Second, CAARS  merges sequences in the MSA if they are monophyletic in the gene tree using `Phylomerge` (Boussau, 2017). 
 Phylomerge can rearrange the gene tree (option `rearrangeTree=True`) on branches that are not supported with a high support value (option \texttt{bootstrap=0.8}) to group sequences coming from the same species into monophyletic groups. 
 Then it merges those sequences together (options `method=merge deletion=taxon`).
 The process consisting of inferring the tree and merging monophyletic transcripts from the same species is repeated on the new MSA with merged sequences until no new merges occur.
@@ -103,10 +103,10 @@ At the end of this step, for each gene family, there is a MSA and a gene tree wi
 
 ### 2.4 Removing partial predicted sequences
 
-To remove partial predicted sequences introduced by Amalgam  in gene families, the user can use the `--mpast` option. 
+To remove partial predicted sequences introduced by CAARS  in gene families, the user can use the `--mpast` option. 
 All sequences with a percentage of alignment on its closest helper or guide sequence under this threshold are discarded.
 The percentage of alignment is calculated by the number of aligned position in the gene family alignment shared by both sequences compared to the length of the helper or guide sequence.
-To avoid discarding Amalgam sequences due to the bad quality of a guide or helper sequence (sequences from public database can be partial and misaligned in the family alignment), two of the closest guide or helper sequences are tested before rejecting an Amalgam  sequence.\\
+To avoid discarding CAARS sequences due to the bad quality of a guide or helper sequence (sequences from public database can be partial and misaligned in the family alignment), two of the closest guide or helper sequences are tested before rejecting a CAARS sequence.\\
 ### 2.5 Reconciling the gene tree with the species tree
 
 For each gene family, we improve the gene tree by taking into account the species tree using first profileNJ (Noutahi, 2016) (--seuil 1) and then Phyldog (Boussau et al., 2013) to calculate likelihood and orthologous relationships. The option --refinetree enables refinement of the gene tree topology using Phyldog after ProfileNJ (Fig1.9).
@@ -115,9 +115,9 @@ Importantly Phyldog outputs predictions of orthologous and paralogous relationsh
 
 
 ## 3. Implementation details
-Amalgam  is written in the Python programming language for all intermediary steps and in the OCaml language for the main program orchestrating all computational steps. This program relies on `bistro` \citebistro, an OCaml library that manages dependencies between steps, distributed computation and recovery upon error.
+CAARS  is written in the Python programming language for all intermediary steps and in the OCaml language for the main program orchestrating all computational steps. This program relies on `bistro` , an OCaml library that manages dependencies between steps, distributed computation and recovery upon error.
 Recovery upon error (also known as resume-on-failure ability) is an important feature in pipelines that can take several days (Leipzig, 2016).
-For ease of deployment, users do not need to install all external dependencies as they can rely on a dedicated docker image available on DockerHub called `carinerey/amalgam`.
+For ease of deployment, users do not need to install all external dependencies as they can rely on a dedicated docker image available on DockerHub called `carinerey/CAARS`.
 
 
 ## 4. References
@@ -125,8 +125,7 @@ For ease of deployment, users do not need to install all external dependencies a
 * Allen et al., 2015
     > Allen, J. M. et al. (2015). aTRAM - automated target restricted assembly method: a fast method for assembling loci across divergent taxa from next-generation sequencing data. BMC bioinformatics, 16(1), 98.
 * Boussau et al., 2013
-    > Boussau, B. et al. (2013). Genome-scale coestimation of species and gene trees.
-Genome Research, 23(2), 323–330.
+    > Boussau, B. et al. (2013). Genome-scale coestimation of species and gene trees. Genome Research, 23(2), 323–330.
 * Boussau, 2017 
      > Phylomerge
 * Camacho et al., 2009
