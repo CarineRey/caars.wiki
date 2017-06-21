@@ -4,7 +4,7 @@
    * [Using Docker](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
    * [From source (Without Docker)](#from-source)
 * [How does CAARS  work?](#how-does-caars-work)
-   * [Graphical representation of what caars does](#caars-overview)
+   * [Graphical representation of what CAARS does](#caars-overview)
    * [CAARS overview](#caars-overview)
    * [Detailed implementation](detailed-implementation)
 
