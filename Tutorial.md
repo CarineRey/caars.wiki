@@ -138,7 +138,7 @@ for SRR in SRR636918 SRR636917 SRR636916
 do
 
 ## Download the whole archive $SRR
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 10 -N 20 $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 
 done
 
