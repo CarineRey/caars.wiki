@@ -14,12 +14,12 @@
       * [2.2. Running CAARS](#22-running-caars)
          * [2.2.1. Most frequent usage](#221-most-frequent-usage)
             * [2.2.1.1. First step: check input files (OPTIONAL but highly recommended)](#2211-first-step-check-input-files-optional-but-highly-recommended)
-            * [2.2.1.2. Second step: run CAARS](#2212-second-step-run-CAARS)
+            * [2.2.1.2. Second step: run CAARS](#2212-second-step-run-caars)
          * [2.2.2. You made it! Now, how to interpret and use CAARS output?](#222-you-made-it-now-how-to-interpret-and-use-CAARS-output)
             * [2.2.2.1. What are the output files?](#2221-what-are-the-output-files)
             * [2.2.2.2. How to use CAARS results?](#2222-how-to-use-CAARS-results)
             * [2.2.2.3. I used Docker to run CAARS: can I exit the Docker container without losing my results? Where are the results on my local machine?](#2223-i-used-docker-to-run-CAARS-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
-   * [3. Going further with CAARS: playing around with CAARS possibilities](#3-going-further-with-caars-playing-around-with-CAARS-possibilities)
+   * [3. Going further with CAARS: playing around with CAARS possibilities](#3-going-further-with-caars-playing-around-with-caars-possibilities)
       * [3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use CAARS?](#31-i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-caars)
       * [3.2. I want to use CAARS on my RNA-Seq data but I already have a transcriptome: can I use it?](#32-i-want-to-use-caars-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
       * [3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#33-i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
@@ -338,14 +338,14 @@ caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tre
 
 **For more information on CAARS options, run** `caars -h`**.**
 
-*Note that CAARS "remembers" what has already been runned. In the directory where you launched CAARS, a directory called* `_CAARSCache` *has been built.* `_CAARSCache` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by CAARS.*
+*Note that CAARS "remembers" what has already been runned. In the directory where you launched CAARS, a directory called* `_caars` *has been built.* `_caars` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by CAARS.*
 
 ### 2.2.2. You made it! Now, how to interpret and use CAARS output?
 
 #### 2.2.2.1. What are the output files?
 
 
-CAARS results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_CAARSCache` directory (you don't need to access the `_CAARSCache` directory but it must be in the shared directory between the `Docker` container and your local machine).
+CAARS results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_caars` directory (you don't need to access the `_caars` directory but it must be in the shared directory between the `Docker` container and your local machine).
 
 In the `outdir` you will find 4 directories and 2 files. **All these directories are created at the very end of the CAARS process. Hence, do not worry if no file appears in the output whan launching CAARS.** Only 3 output directories can be of interest for the user.
 
@@ -377,7 +377,7 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
     * 3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
 
-*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_CAARSCache`* directory). This is not useful for the user.*
+*Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_caars`* directory). This is not useful for the user.*
 
 #### 2.2.2.2. How to use CAARS results?
 
@@ -385,7 +385,7 @@ You've now finished the CAARS "basic" tutorial. You reconstructed a mouse transc
 
 #### 2.2.2.3. I used Docker to run CAARS: can I exit the Docker container without losing my results? Where are the results on my local machine?
 
-Don't worry, your results are on your machine too. They will be in the directory specified by the option `--outdir` (which is either the shared directory between your computer and the `Docker` container or one of its subdirectories). The `--outdir` directory does not contain the "real" results but rather links to the `_CAARSCache` directory (where the "real" results are stored). If you wish to copy the `--outdir` directory, you must first get rid of these links. For example, use `cp -rL /home/crey/shared/outdir/ /home/crey/new/location/for/outdir`.
+Don't worry, your results are on your machine too. They will be in the directory specified by the option `--outdir` (which is either the shared directory between your computer and the `Docker` container or one of its subdirectories). The `--outdir` directory does not contain the "real" results but rather links to the `_caars` directory (where the "real" results are stored). If you wish to copy the `--outdir` directory, you must first get rid of these links. For example, use `cp -rL /home/crey/shared/outdir/ /home/crey/new/location/for/outdir`.
 
 
 
