@@ -1,2 +1,2 @@
 id	species	ref_species	path_fastq_single	path_fastq_left	path_fastq_right	orientation	run_trinity	path_assembly	run_apytram
-AMM	Mus_musculus	Homo_sapiens	-	../data/rna_seq/Mus_musculus_1.fq	../data/rna_seq/Mus_musculus_2.fq	UP	yes	-	yes
+CMM	Mus_musculus	Homo_sapiens	-	../data/rna_seq/Mus_musculus_1.fq	../data/rna_seq/Mus_musculus_2.fq	UP	yes	-	yes
