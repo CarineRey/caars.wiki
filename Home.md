@@ -55,7 +55,7 @@ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SH
 
 Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_caars@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
 
-*(If you installed CAARS without* `Docker`*, you remain on your local machine and must just *`export SHARED_DIR=$PWD`*.)*
+*(If you installed CAARS without* `Docker`*, you remain on your local machine and must just run* `export SHARED_DIR=$PWD` *.)*
 
 
 
