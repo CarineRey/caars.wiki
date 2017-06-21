@@ -15,9 +15,9 @@
          * [2.2.1. Most frequent usage](#221-most-frequent-usage)
             * [2.2.1.1. First step: check input files (OPTIONAL but highly recommended)](#2211-first-step-check-input-files-optional-but-highly-recommended)
             * [2.2.1.2. Second step: run CAARS](#2212-second-step-run-caars)
-         * [2.2.2. You made it! Now, how to interpret and use CAARS output?](#222-you-made-it-now-how-to-interpret-and-use-CAARS-output)
+         * [2.2.2. You made it! Now, how to interpret and use CAARS output?](#222-you-made-it-now-how-to-interpret-and-use-caars-output)
             * [2.2.2.1. What are the output files?](#2221-what-are-the-output-files)
-            * [2.2.2.2. How to use CAARS results?](#2222-how-to-use-CAARS-results)
+            * [2.2.2.2. How to use CAARS results?](#2222-how-to-use-caars-results)
             * [2.2.2.3. I used Docker to run CAARS: can I exit the Docker container without losing my results? Where are the results on my local machine?](#2223-i-used-docker-to-run-CAARS-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
    * [3. Going further with CAARS: playing around with CAARS possibilities](#3-going-further-with-caars-playing-around-with-caars-possibilities)
       * [3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use CAARS?](#31-i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-caars)
@@ -351,31 +351,31 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
 * Files:
 
-    * 1. `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
+    1.  `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
 
-    * 2. `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
+    2.  `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
 
-        a. sequence name
-        b. gene family name
-        c. closest orthologs of this sequence
-        d. biggest set of orthologs containing this sequence
+         * a. Sequence name
+         * b. Gene family name
+         * c. Closest orthologs of this sequence
+         * d. Biggest set of orthologs containing this sequence
 
-    * 3. `families.txt`: all families us in this CAARS run.
+    3. `families.txt`: all families us in this CAARS run.
 
 * Directories:
 
-    * 1. `assembly_results_by_fam`: contains several subdirectories, each containing the results for each gene family:
+    1. `assembly_results_by_fam`: contains several subdirectories, each containing the results for each gene family:
 
-        a. `MSA_out`: final MSAs (by family)
-        b.  `GeneTreeReconciled_out`: final reconciled gene trees (by family)
-        c.  `GeneTree_out`: final gene trees before reconciliation (by family)
-        d. `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
-        e.  `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
-        f.  `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
+         * a. `MSA_out`: final MSAs (by family)
+         * b.  `GeneTreeReconciled_out`: final reconciled gene trees (by family)
+         * c.  `GeneTree_out`: final gene trees before reconciliation (by family)
+         * d. `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
+         * e.  `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
+         * f.  `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
 
-    * 2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
+    2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
 
-    * 3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
+    3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
 
 *Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_caars`* directory). This is not useful for the user.*
 
