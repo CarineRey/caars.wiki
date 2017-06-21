@@ -1,4 +1,4 @@
-FROM carinerey/caars_dev
+FROM carinerey/caars
 MAINTAINER Carine Rey carine.rey@ens-lyon.org
 
 RUN apt-get clean && apt-get update
