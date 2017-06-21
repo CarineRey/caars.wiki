@@ -50,7 +50,7 @@ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SH
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
 
-*Please note that *`SHARED_DIR`* **must** contain an absolute path – as we did here. Indeed, CAARS builds links with absolute path. These links will be broken if you don't use the same directory tree*.
+*Please note that* `SHARED_DIR` ***must** contain an absolute path – as we did here. Indeed, CAARS builds links with absolute path. These links will be broken if you don't use the same directory tree*.
 
 
 Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_caars@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
