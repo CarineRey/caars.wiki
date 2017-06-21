@@ -16,7 +16,7 @@
             * [2.2.1.1. First step: check input files (OPTIONAL but highly recommended)](#2211-first-step-check-input-files-optional-but-highly-recommended)
             * [2.2.1.2. Second step: run CAARS](#2212-second-step-run-CAARS)
          * [2.2.2. You made it! Now, how to interpret and use CAARS output?](#222-you-made-it-now-how-to-interpret-and-use-CAARS-output)
-            * [2.2.2.1 What are the output files?](#2221-what-are-the-output-files)
+            * [2.2.2.1. What are the output files?](#2221-what-are-the-output-files)
             * [2.2.2.2. How to use CAARS results?](#2222-how-to-use-CAARS-results)
             * [2.2.2.3. I used Docker to run CAARS: can I exit the Docker container without losing my results? Where are the results on my local machine?](#2223-i-used-docker-to-run-CAARS-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
    * [3. Going further with CAARS: playing around with CAARS possibilities](#3-going-further-with-caars-playing-around-with-CAARS-possibilities)
@@ -342,7 +342,7 @@ caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tre
 
 ### 2.2.2. You made it! Now, how to interpret and use CAARS output?
 
-#### 2.2.2.1 What are the output files?
+#### 2.2.2.1. What are the output files?
 
 
 CAARS results are stored in the directory specified by `--outdir`. All files contained in this output directory are in fact links to their corresponding files in the `_CAARSCache` directory (you don't need to access the `_CAARSCache` directory but it must be in the shared directory between the `Docker` container and your local machine).
