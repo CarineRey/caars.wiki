@@ -1,5 +1,6 @@
 * [Preamble](#preamble)
 * [How to use CAARS?](#how-to-use-caars)
+   * [Tutorial](https://github.com/CarineRey/caars/wiki/tutorial)
 * [Installing](#installing-caars)
    * [Using Docker](#using-docker-the-easy-way-several-seconds-to-a-few-minutes)
    * [From source (Without Docker)](#from-source)
