@@ -236,7 +236,7 @@ If ever you wanted to use other gene families, you can also download them direct
 #### 2.1.3.1. Gene family downloading from Ensembl API
 
 
-** Note that the Ensembl API is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image . **
+**Note that the Ensembl API is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image.**
 
 (See [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API.)
 
