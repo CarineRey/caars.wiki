@@ -30,7 +30,7 @@ The general structure of CAARS is illustrated in the Figure above.
 As input CAARS requires data from three types of species: the species whose transcriptomes need to be assembled, which we call target species, the species with transcriptomes serving as reference for assembly and annotation, which we call guide species, and the species with already assembled transcriptomes added to improve the resolution of the gene trees in the pipeline, which we call helper species. 
 More particularly, CAARS requires MSAs corresponding to gene families containing sequences from guide and helper species, a rooted species tree with all the species, raw RNA-Seq data for the target species and the map between each target species and on the one hand with its set of guide species and on the other hand with its set of raw RNA-Seq data (Fig. 1 top). 
 Indeed, a target species can have different kinds of RNA-Seq data (paired or single end, stranded or not).
-Beside, as target species may belong to different taxonomic groups, it is therefore relevant to adapt guide species for each target species.\\
+Beside, as target species may belong to different taxonomic groups, it is therefore relevant to adapt guide species for each target species.
 
 CAARS is organized in two major stages. The first one aims to set up all common things required in the second stage, which is the execution in parallel of a series of steps for each gene family.
 First, CAARS  performs a _de novo_ assembly using the commonly used program Trinity (Grabherr et al., 2011).
@@ -60,7 +60,7 @@ Then, RNA-Seq data are _de novo_ assembled with Trinity (default parameters) and
 For each guide species, CAARS  builds a guide transcriptome containing all their sequences extracted from MSAs (Fig. 1.2).
 Transcripts from the target draft assemblies are dispatched into gene families by the following protocol.
 All transcripts of a given target draft assembly are aligned using BLAST against all transcriptomes of the guide species to which it is associated. 
-Then, transcripts are first associated to a given gene from one of its guide species if their BLAST score is above 90\% of the maximum score obtained for this gene. 
+Then, transcripts are first associated to a given gene from one of its guide species if their BLAST score is above 90% of the maximum score obtained for this gene. 
 Finally, all transcripts from target species with an associated gene from a guide species are dispatched into the corresponding families. 
 Hence, several transcripts may be attributed to one gene and included in the family. 
 This multiple association is useful because several fragments of the same transcript may have been reconstructed and need to be merged at later steps of the algorithm.
@@ -73,12 +73,12 @@ RNA-Seq data are also assembled by Apytram (Fig 1.5).
 
 With this method, transcript assembly is made independently for each gene family based on reads likely to come from genes belonging to that family.
 Those reads are selected using BLAST (Camacho et al., 2009). As BLAST requires a lot of time to search big databases, we first reduce the size of read databases.
-For this reason, `CD-Hit-overlap`~(Fu et al., 2012) is first used to cluster overlapping RNA-Seq reads and select one representative sequence per cluster, thus reducing  the number of reads by 90\%. Then, representative reads from each cluster are formatted in a BLAST database (Fig1.4).
+For this reason, `CD-Hit-overlap`~(Fu et al., 2012) is first used to cluster overlapping RNA-Seq reads and select one representative sequence per cluster, thus reducing  the number of reads by 90%. Then, representative reads from each cluster are formatted in a BLAST database (Fig1.4).
 
 Bait sequences previously collected (Fig1.3) are used to engage the iterative process of the assisted assembly. One iteration contains three steps: (step 1) align the bait sequence(s) on the reads database; (step 2) keep the reads that align with the bait sequence(s) (`evalue < 1e-10`); retrieve reads coming from the same `CD-Hit-overlap` cluster (and their mates for paired RNA-Seq data); (step 3) _de novo_ assemble those reads into transcripts. If transcripts are longer than the previous alignment, they are used as new bait sequence(s) for the next iteration, otherwise the iterative process ends.
 Apytram benefits from paired-end libraries but can also work with single-end data.
 
-The transcripts returned by Apytram are then parsed by `Transdecoder` (http://transdecoder.github.io) (v3.0.1, `-m 20` (minimal peptide length) `--single\_best\_orf -S` (only plus strand) `--retain\_long\_orfs 150`) to extract CDSs.\\
+The transcripts returned by Apytram are then parsed by `Transdecoder` (http://transdecoder.github.io) (v3.0.1, `-m 20` (minimal peptide length) `--single\_best\_orf -S` (only plus strand) `--retain\_long\_orfs 150`) to extract CDSs.
 
 ### 2.2 Assignment of assembled transcripts to gene families.
 
@@ -86,7 +86,7 @@ Just like CDSs assembled from the draft assembly, all Apytram CDSs are aligned u
 Although it may seem superfluous, this step is necessary for CDSs built by Apytram because Apytram may reconstruct distant paralogs or transcripts that only share a domain with the gene family whose sequences were initially used as bait. 
 We check that the gene from the guide species corresponding to the best hit of each transcript reconstructed by Apytram belongs to the family that was used to reconstruct this transcript.
 If it does not, the transcript is removed. 
-In most cases, our rules ensure that distant homologs are not included in the family.\\
+In most cases, our rules ensure that distant homologs are not included in the family.
 
 ### 2.3 Removing the redundancy in the set of predicted coding sequences
 
@@ -107,7 +107,8 @@ At the end of this step, for each gene family, there is a MSA and a gene tree wi
 To remove partial predicted sequences introduced by CAARS  in gene families, the user can use the `--mpast` option. 
 All sequences with a percentage of alignment on its closest helper or guide sequence under this threshold are discarded.
 The percentage of alignment is calculated by the number of aligned position in the gene family alignment shared by both sequences compared to the length of the helper or guide sequence.
-To avoid discarding CAARS sequences due to the bad quality of a guide or helper sequence (sequences from public database can be partial and misaligned in the family alignment), two of the closest guide or helper sequences are tested before rejecting an CAARS  sequence.\\
+To avoid discarding CAARS sequences due to the bad quality of a guide or helper sequence (sequences from public database can be partial and misaligned in the family alignment), two of the closest guide or helper sequences are tested before rejecting an CAARS  sequence.
+
 ### 2.5 Reconciling the gene tree with the species tree
 
 For each gene family, we improve the gene tree by taking into account the species tree using first profileNJ (Noutahi, 2016) (--seuil 1) and then Phyldog (Boussau et al., 2013) to calculate likelihood and orthologous relationships. The option --refinetree enables refinement of the gene tree topology using Phyldog after ProfileNJ (Fig1.9).
