@@ -351,31 +351,31 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
 * Files:
 
-    1. `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
+    * 1. `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
 
-    2. `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
+    * 2. `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
 
         a. sequence name
-        * gene family name
-        * closest orthologs of this sequence
-        * biggest set of orthologs containing this sequence
+        b. gene family name
+        c. closest orthologs of this sequence
+        d. biggest set of orthologs containing this sequence
 
-    2. `families.txt`: all families us in this CAARS run.
+    * 3. `families.txt`: all families us in this CAARS run.
 
 * Directories:
 
-    1. `assembly_results_by_fam`: contains several subdirectories, each containing the results for each gene family:
+    * 1. `assembly_results_by_fam`: contains several subdirectories, each containing the results for each gene family:
 
         a. `MSA_out`: final MSAs (by family)
-        *  `GeneTreeReconciled_out`: final reconciled gene trees (by family)
-        *  `GeneTree_out`: final gene trees before reconciliation (by family)
-        *  `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
-        *  `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
-        *  `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
+        b.  `GeneTreeReconciled_out`: final reconciled gene trees (by family)
+        c.  `GeneTree_out`: final gene trees before reconciliation (by family)
+        d. `Orthologs_out`: ortholog relationship defined at the reconciliation step (by family)
+        e.  `DL_out`: Duplication/Losses events defined at the reconciliation step (by family)
+        f.  `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
 
-    2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
+    * 2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
 
-    3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
+    * 3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
 
 *Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_CAARSCache`* directory). This is not useful for the user.*
 
@@ -528,23 +528,4 @@ You can then run CAARS:
 ```
 caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
-
-
-## TO DO LIST
-
-- [X] Remove configuration in the output_dir
-
-- [X] change `:` to `\t` in the `Sp2Seq_link/` dir
-
-- [X] split raw transcriptome by species
-
-- [X] add sister sequence in the table in the `Sp2Seq_link/` dir
-
-- [X] replace CAARS.byte by CAARS
-
-- [ ] Explain column 8, 9 and 10 (yes or No) in sample sheet file
-
-- [ ] Ensembl API not working? (It work with me, to test again)
-
-
 
