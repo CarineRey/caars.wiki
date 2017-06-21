@@ -28,7 +28,7 @@ Representation of the major steps of CAARS:
 
 The general structure of CAARS is illustrated in the Figure above.
 As input CAARS requires data from three types of species: the species whose transcriptomes need to be assembled, which we call target species, the species with transcriptomes serving as reference for assembly and annotation, which we call guide species, and the species with already assembled transcriptomes added to improve the resolution of the gene trees in the pipeline, which we call helper species. 
-More particularly, CAARS requires MSAs corresponding to gene families containing sequences from guide and helper species, a rooted species tree with all the species, raw RNA-Seq data for the target species and the link between each target species and on the one hand with its set of guide species and on the other hand with its set of raw RNA-Seq data (Fig. 1 top). 
+More particularly, CAARS requires MSAs corresponding to gene families containing sequences from guide and helper species, a rooted species tree with all the species, raw RNA-Seq data for the target species and the map between each target species and on the one hand with its set of guide species and on the other hand with its set of raw RNA-Seq data (Fig. 1 top). 
 Indeed, a target species can have different kinds of RNA-Seq data (paired or single end, stranded or not).
 Beside, as target species may belong to different taxonomic groups, it is therefore relevant to adapt guide species for each target species.\\
 

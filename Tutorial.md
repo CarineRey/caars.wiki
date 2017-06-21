@@ -8,7 +8,7 @@
             * [2.1.1.1. Download SRA archive in a directory named $DATA_DIR](#2111-download-sra-archive-in-a-directory-named-data_dir)
             * [2.1.1.2. Install full data (if interested in reproducing the paper results)](#2112-install-full-data-if-interested-in-reproducing-the-paper-results)
          * [2.1.2. Prepare the sample sheet file describing RNA-Seq data](#212-prepare-the-sample-sheet-file-describing-rna-seq-data)
-         * [2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files](#213-prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-link-files)
+         * [2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence map files](#213-prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-map-files)
             * [2.1.3.1. Gene family downloading from Ensembl API](#2131-gene-family-downloading-from-ensembl-api)
          * [2.1.4. Prepare the species tree file](#214-prepare-the-species-tree-file)
       * [2.2. Running CAARS](#22-running-caars)
@@ -95,7 +95,7 @@ Now that installation is complete, we can run CAARS. We first need to collect th
 1.    RNA-Seq data from one or several species
 2.    a sample sheet file describing RNA-Seq data
 3.    a directory with gene family alignments
-4.    a directory with species-sequence link files
+4.    a directory with species-sequence map files
 5.    a species tree file
 
 
@@ -201,7 +201,7 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.tsv
 ```
 
-### 2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence link files
+### 2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence map files
 
 Here we retrieve the existing gene families that will be used in CAARS. In this tutorial, we will use some gene families from the Ensembl Compara dataset (but in real life you can use other nucleotide level multispecies alignments, from public or in-house databases). To speed up the process, in this tutorial we subset the Compara dataset to keep only 13 Mammal representatives (we voluntary discarded mouse).
 
@@ -263,7 +263,7 @@ perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_
 perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -o $DATA_DIR
 ```
 
-After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species links (in `$DATA_DIR/Seq2SpTable`).
+After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species maps (in `$DATA_DIR/Seq2SpTable`).
 
 ### 2.1.4. Prepare the species tree file
 
@@ -351,7 +351,14 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
 * Files:
 
-1. `all_fam.seq2sp.tsv`: links between sequence names and species (for all families). Can be the input of a next CAARS run.
+1. `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
+
+2. `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
+
+    * sequence name
+    * gene family name
+    * closest orthologs of this sequence
+    * biggest set of orthologs containing this sequence
 
 2. `families.txt`: all families us in this CAARS run.
 
@@ -367,6 +374,7 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
      * f. `FilterSummary_out`: Filtering summary (stats and sequences discarded by the `--mpast` option) (by family)
 
 2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
+
 3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
 
 *Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_CAARSCache`* directory). This is not useful for the user.*
