@@ -124,7 +124,7 @@ This dataset is just a subset of the SRA `SRR636918` archive. It is much enough 
 
 ##### 2.1.1.2. Install full data (if interested in reproducing the paper results)
 
-** Note that `sratoolkit` is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image . **
+**Note that `sratoolkit` is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image.**
 
 Then, just download data:
 
