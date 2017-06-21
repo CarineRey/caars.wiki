@@ -118,7 +118,7 @@ Importantly Phyldog outputs predictions of orthologous and paralogous relationsh
 ## 3. Implementation details
 CAARS  is written in the Python programming language for all intermediary steps and in the OCaml language for the main program orchestrating all computational steps. This program relies on `bistro` (Veber, 2017) (https://github.com/pveber/bistro), an OCaml library that manages dependencies between steps, distributed computation and recovery upon error.
 Recovery upon error (also known as resume-on-failure ability) is an important feature in pipelines that can take several days (Leipzig, 2016).
-For ease of deployment, users do not need to install all external dependencies as they can rely on a dedicated docker image available on DockerHub called `carinerey/CAARS`.
+For ease of deployment, users do not need to install all external dependencies as they can rely on a dedicated docker image available on DockerHub called `carinerey/caars`.
 
 
 ## 4. References

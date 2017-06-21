@@ -23,7 +23,7 @@ If you don't have `Docker` on your machine, get it [here](https://docs.docker.co
 
 ## Using Docker: the easy way (several seconds to a few minutes)
 
-We will use the `Docker` image named `carinerey/CAARS`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where CAARS and all its dependencies are already installed).
+We will use the `Docker` image named `carinerey/caars`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where CAARS and all its dependencies are already installed).
 
 In order to interact with the `Docker` container environment, you first need to create a shared directory on your machine (that will be used for the interaction between the `Docker` container and your machine).
 
@@ -35,16 +35,16 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
-We can now start the `Docker` container with the image `carinerey/CAARS`.
+We can now start the `Docker` container with the image `carinerey/caars`.
 
 ``` R
 # ON YOUR MACHINE
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
-# start the docker named carinerey/CAARS
+# start the docker named carinerey/caars
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/CAARS bash 
+docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/caars bash 
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)

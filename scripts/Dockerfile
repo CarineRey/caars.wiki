@@ -1,5 +1,5 @@
-FROM carinerey/amalgam
-MAINTAINER Carine Rey carine.rey@ens-lyon.fr
+FROM carinerey/caars_dev
+MAINTAINER Carine Rey carine.rey@ens-lyon.org
 
 RUN apt-get clean && apt-get update
 

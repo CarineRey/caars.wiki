@@ -41,7 +41,7 @@ CAARS uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid 
 
 If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
 
-We will use the `Docker` image named `carinerey/CAARS`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where CAARS and all its dependencies are already installed).
+We will use the `Docker` image named `carinerey/caars`. This image will be run in a `Docker` container on your local machine (this container is a closed environment where CAARS and all its dependencies are already installed).
 
 In order to interact with the `Docker` container environment, you first need to create a shared directory on your machine (that will be used for the interaction between the `Docker` container and your machine).
 
@@ -53,16 +53,16 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
-We can now start the `Docker` container with the image `carinerey/CAARS_tuto`, which is the image `carinerey/CAARS` where we added 2 dependencies needed for this tutorial. (`sratoolkit` and the `Ensembl API`)
+We can now start the `Docker` container with the image `carinerey/caars_tuto`, which is the image `carinerey/caars` where we added 2 dependencies needed for this tutorial. (`sratoolkit` and the `Ensembl API`)
 
 ``` R
 # ON YOUR MACHINE
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
-# start the docker named carinerey/CAARS_tuto
+# start the docker named carinerey/caars_tuto
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/CAARS_tuto bash 
+docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/caars_tuto bash 
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
@@ -124,7 +124,7 @@ This dataset is just a subset of the SRA `SRR636918` archive. It is much enough 
 
 ##### 2.1.1.2. Install full data (if interested in reproducing the paper results)
 
-** Note that `sratoolkit` is already install in the** `carinerey/CAARS_tuto` **image but not in**  `carinerey/CAARS` **image . **
+** Note that `sratoolkit` is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image . **
 
 Then, just download data:
 
@@ -236,7 +236,7 @@ If ever you wanted to use other gene families, you can also download them direct
 #### 2.1.3.1. Gene family downloading from Ensembl API
 
 
-** Note that the Ensembl API is already install in the** `carinerey/CAARS_tuto` **image but not in**  `carinerey/CAARS` **image . **
+** Note that the Ensembl API is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image . **
 
 (See [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API.)
 
@@ -320,7 +320,7 @@ export RUN_DIR=$SHARED_DIR/CAARS_dir
 export OUT_DIR=$SHARED_DIR/CAARS_dir/output
 mkdir -p $RUN_DIR $OUT_DIR
 cd $RUN_DIR
-Caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
+caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
 ```
 
 *No error message should appear; if ever this happens, the error messages should guide you towards the problematic input file(s). If the problem persists, please contact me: carine.rey [at] ens-lyon.fr.*
@@ -331,12 +331,12 @@ Caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tre
 You can now run CAARS, hurrah! \\o/ This should take several minutes on your machine.
 
 ``` R
-Caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 `--mpast` is the most useful CAARS option. It stands for "minimum percentage of alignment on the sister taxon". If set to `50`, all sequences that correspond to a coverage of less than 50% compared to the sister sequence in the gene tree won't be output. This option allows filtering of low quality sequences.
 
-**For more information on CAARS options, run** `Caars -h`**.**
+**For more information on CAARS options, run** `caars -h`**.**
 
 *Note that CAARS "remembers" what has already been runned. In the directory where you launched CAARS, a directory called* `_CAARSCache` *has been built.* `_CAARSCache` *contains all cache files ordered and named by their ID. IDs are automatically given and are not "user-understandable" (for instance: 2dc0b68e18f6838b8969cee52d9726c4, 5f5d716bb48acf278015199e73914f5f ...). This data structure allows checking if a step has ever been made in a previous run; if some cache file(s) exist, the corresponding step(s) will not be run again by CAARS.*
 
@@ -426,7 +426,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_draft_transc
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_draft_transcriptome`.
 
 ```
-Caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
+caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
 ```
 
 ### 3.2. I want to use CAARS on my RNA-Seq data but I already have a transcriptome: can I use it?
@@ -461,7 +461,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transc
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUTT_DIR/with_draft_transcriptomes`.
 
 ```
-Caars --outdir $OUTT_DIR/with_draft_transcriptomes --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+caars --outdir $OUTT_DIR/with_draft_transcriptomes --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 
@@ -486,7 +486,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_assisted.tsv
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_assisted`.
 
 ```
-Caars --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+caars --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 ### 3.4. In CAARS documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?
@@ -518,7 +518,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
 
 You can then run CAARS:
 ```
-Caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
+caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
 
 
