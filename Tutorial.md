@@ -6,7 +6,7 @@
       * [2.1. Data acquisition](#21-data-acquisition)
          * [2.1.1. Get RNA-Seq data](#211-get-rna-seq-data)
             * [2.1.1.1. Download SRA archive in a directory named $DATA_DIR](#2111-download-sra-archive-in-a-directory-named-data_dir)
-            * [2.1.1.2. Install full data (if interested in reproducing the paper results)](#2112-install-full-data-if-interested-in-reproducing-the-paper-results)
+            * [2.1.1.2. Rename the RNA-Seq libraries files](#2112-rename-the-rna-seq-libraries-files)
          * [2.1.2. Prepare the sample sheet file describing RNA-Seq data](#212-prepare-the-sample-sheet-file-describing-rna-seq-data)
          * [2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence map files](#213-prepare-2-directories-i-with-gene-family-alignments-and-ii-with-species-sequence-map-files)
             * [2.1.3.1. Gene family downloading from Ensembl API](#2131-gene-family-downloading-from-ensembl-api)
@@ -101,32 +101,42 @@ Now that installation is complete, we can run CAARS. We first need to collect th
 
 ## 2.1. Data acquisition
 
-### 2.1.1. Get RNA-Seq data
+For each item, you will can either download directly the prebuild data or get by yourself the data (when it is possible).
 
+### 2.1.1. Get RNA-Seq data
 
 RNA-Seq data in Amalgam can be from one or multiple model or non-model species and can be single- or paired-end (stranded or not). Input files must be in `fastq` or `fasta` format. In this tutorial, we will use a subset of a paired-end unstranded RNA-Seq library from *Mus musculus* kidney (available in the [SRA database](https://trace.ncbi.nlm.nih.gov/Traces/sra/sra.cgi?view=search_seq_name) from [Fushan AA *et al.* (2015)](http://www.ncbi.nlm.nih.gov/pubmed/25677554)):
 
 #### 2.1.1.1. Download SRA archive in a directory named `$DATA_DIR`
 
-To get the test data, simply run in your `Docker` container terminal:
+> **Get the prebuild data**
+
+ To get the test data, simply run in your `Docker` container terminal:
 
 ``` R
-# IN THE DOCKER CONTAINER
+ # IN THE DOCKER CONTAINER
 
-export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
-mkdir -p $DATA_DIR
-cd $DATA_DIR
-# download and unzip data in DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
+ export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
+ mkdir -p $DATA_DIR
+ cd $DATA_DIR
+ # download and unzip data in DATA_DIR
+ wget https://github.com/CarineRey/caars/wiki/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
 ```
 
-This dataset is just a subset of the SRA `SRR636918` archive. It is much enough for this tutorial. However, if you want to retrieve the full archive, you must use [`fastq-dump`](https://edwards.sdsu.edu/research/fastq-dump/) from `sra-toolkit`. *To reproduce the same analyses as in the paper, use in addition SRR636917 and SRR636916.*
+ This dataset is just a subset of the SRA `SRR636918` archive. It is much enough for this tutorial. 
 
-##### 2.1.1.2. Install full data (if interested in reproducing the paper results)
+[Next step](#2112-rename-the-rna-seq-libraries-files)
 
-**Note that `sratoolkit` is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image.**
+> **Get by yourself the data**
 
-Then, just download data:
+To get SRA archive, we will use [`fastq-dump`](https://edwards.sdsu.edu/research/fastq-dump/) from `sra-toolkit`.
+
+*Note that `sratoolkit` is already install in the* `carinerey/caars_tuto` *image but not in*  `carinerey/caars` *image.*
+
+##### a. Get a subset of SRA archives
+
+If you want to download just a subset of an archive you can use the  `-X`  and `-N` options of `fastq-dump`.
+For example:
 
 ``` R
 export DATA_DIR=$SHARED_DIR/data/
@@ -136,27 +146,31 @@ cd $DATA_DIR
 mkdir -p rna_seq
 for SRR in SRR636918 SRR636917 SRR636916
 do
-
-## Download the whole archive $SRR
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
-
-done
-
-```
-*Note that 2 files will be created for each archive.*
-
-If you want to download just a subset of an archive you can use the  `-X`  and `-N` options of `fastq-dump`.
-For example:
-
-``` R
-for SRR in SRR636918 SRR636917 SRR636916
-do
 ## Download a subset of the archive $SRR
 fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 200000 $SRR
 done
 ```
+*Note that 2 files will be created for each archive.*
 
-#### 2.1.1.3. Rename the RNA-Seq libraries files
+##### b. Get full archive (if interested in reproducing the paper results)
+
+If you want to retrieve the full archive to reproduce the same analyses as in the paper you must also download SRR636917 and SRR636916 in addition of SRR636918.
+
+Run in  your `Docker` container terminal:
+
+``` R
+export DATA_DIR=$SHARED_DIR/data/
+mkdir -p $DATA_DIR
+# download data
+cd $DATA_DIR
+mkdir -p rna_seq
+for SRR in SRR636918 SRR636917 SRR636916
+do
+## Download the whole archive $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
+done
+```
+#### 2.1.1.2. Rename the RNA-Seq libraries files
 
 Now, we rename the files:
 
@@ -165,7 +179,6 @@ cd $DATA_DIR
 cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 ```
-
 
 ### 2.1.2. Prepare the sample sheet file describing RNA-Seq data
 
@@ -193,8 +206,9 @@ id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|
 ---|---|---|---|---|---|---|---|---|---
 CMM	|Mus_musculus	|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
-
 You can copy this example table or get it from [here](data/sample_sheet.tsv) and put it in `$DATA_DIR`.
+
+> **Get the prebuild data**
 
 ``` R
 cd $DATA_DIR
@@ -222,6 +236,8 @@ Guinea Pig	|10141	|Cavia_porcellus
 Squirrel	|43179	|Ictidomys_tridecemlineatus	
 
 
+> **Get the prebuild data**
+
 The fast way to get the subset of families with only sequences from the 13 species listed above (useful for this tutorial) is to run:
 
 ``` R
@@ -230,13 +246,15 @@ wget https://github.com/CarineRey/caars/wiki/data/MSA.tar.gz && tar xvzf MSA.tar
 wget https://github.com/CarineRey/caars/wiki/data/Seq2SpTable.tar.gz && tar xvzf Seq2SpTable.tar.gz
 ```
 
+[Next step](#214-prepare-the-species-tree-file)
+
+> **Get by yourself the data**
 
 If ever you wanted to use other gene families, you can also download them directly from the Ensembl API using some scripts (see below). 
 
 #### 2.1.3.1. Gene family downloading from Ensembl API
 
-
-**Note that the Ensembl API is already install in the** `carinerey/caars_tuto` **image but not in**  `carinerey/caars` **image.**
+*Note that the Ensembl API is already install in the* `carinerey/caars_tuto` *image but not in*  `carinerey/caars` *image.*
 
 (See [here](http://www.ensembl.org/info/docs/api/api_git.html) for more information on Ensembl API.)
 
@@ -264,6 +282,7 @@ perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_
 ```
 
 After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species maps (in `$DATA_DIR/Seq2SpTable`).
+
 
 ### 2.1.4. Prepare the species tree file
 
@@ -300,7 +319,9 @@ We finally need a last input file for CAARS: the **species tree file**. Here, we
 
 ```
 
-The species tree is available [here](data/species.tree)
+> **Get the prebuild data**
+
+The species tree is available [here](data/species.tree) or run:
 
 ``` R
 cd $DATA_DIR
