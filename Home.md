@@ -17,9 +17,9 @@ With CAARS you can at the same time both assemble **and** annotate transcripts. 
 
 # Installing CAARS
 
-CAARS uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all CAARS dependencies; they all will be packaged within the CAARS `Docker` image (*If you don't want to use* `Docker` *and prefer to install CAARS from source, follow [these instructions](https://github.com/CarineRey/caars/blob/master/INSTALL.md)*).
+CAARS uses a lot of dependencies (such as BLAST, Trinity...). In order to avoid installing all of these dependencies on your machine, we suggest you to use `Docker`. `Docker` will create a local environment on your computer that will contain all CAARS dependencies; they will be all packaged within the CAARS `Docker` image (*If you don't want to use* `Docker` *and prefer to install CAARS from source, follow [these instructions](https://github.com/CarineRey/caars/blob/master/INSTALL.md)*).
 
-If you don't have `Docker` on your machine, get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
+If you don't have `Docker` on your machine, you may get it [here](https://docs.docker.com/engine/installation/#/install-docker-engine) first. (*Be aware that installation might differ if you're a Linux, a Mac or a Windows user.*) 
 
 
 ## Using Docker: the easy way (several seconds to a few minutes)
@@ -89,7 +89,7 @@ Representation of the major steps of CAARS:
     5. Transcripts are assembled again with an assisted and iterative method (Apytram). At the first iteration, genes from the guide species and target transcripts from the draft transcriptome corresponding to this family are used as bait sequences to fish reads in the reads database. Mate reads are used to enlarge this batch of reads. Reads are then _de novo_ assembled, and a new iteration can begin with the reconstructed sequences as baits. 
     6. Coding sequences from both assemblies are added to the existing gene family alignments.
     7. A primary gene tree is obtained for the family.
-    8. Redundancy is removed by merging sequences from the same species when appropriate. Then, sequences (from target species) with a low alignment on their sister sequences (from guide or helper species) can be discarded (Not shown). A gene tree is calculated again to take into account potential changes.
+    8. Redundancy is removed by merging sequences from the same species when appropriate. Then, sequences (from target species) with a low alignment score on their sister sequences (from guide or helper species) can be discarded (Not shown). A gene tree is calculated again to take into account potential changes.
     9. The species tree and the gene family tree are used jointly to infer a more likely tree (reconciled tree) placing gene losses and duplications along the gene family tree.
 
 ----
