@@ -53,6 +53,15 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
+Download the last version (and check update) by running:
+
+``` R
+# ON YOUR MACHINE
+# the first image download can take several minutes (around 2Go)
+# loading the image the next times should take a few seconds
+docker pull carinerey/caars_tuto
+```
+
 We can now start the `Docker` container with the image `carinerey/caars_tuto`, which is the image `carinerey/caars` where we added 2 dependencies needed for this tutorial. (`sratoolkit` and the `Ensembl API`)
 
 ``` R
@@ -60,8 +69,7 @@ We can now start the `Docker` container with the image `carinerey/caars_tuto`, w
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
 # start the docker named carinerey/caars_tuto
-# the first image download can take several minutes (around 2Go)
-# loading the image the next times should take a few seconds
+
 docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/caars_tuto bash 
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
