@@ -2,12 +2,20 @@
 
 set -euo pipefail
 
+SHARED_DIR=${SHARED_DIR+x}
+export CURRENT_DIR=$TUTO_DIR
 
-if [ -n "$SHARED_DIR" ]
+cd /opt/caars/
+git pull
+cd $CURRENT_DIR
+
+if [[ -n "$SHARED_DIR" ]]
 then
 echo "SHARED_DIR=$SHARED_DIR"
 else
-export SHARED_DIR=$HOME
+export SHARED_DIR=$HOME/test_tuto
+mkdir $SHARED_DIR
+cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 fi
 
@@ -15,10 +23,7 @@ echo "START Tutorial_quick.sh:"
 date
 START=$(date +%s)
 
-mkdir -p $WORKING_DIR
-cd $WORKING_DIR
-
-bash Tutorial_quick.sh
+bash $CURRENT_DIR/Tutorial_quick.sh
 
 END=$(date +%s)
 DIFF=$(( $END - $START ))
@@ -31,10 +36,7 @@ echo "START Tutorial_byyourself.sh:"
 date
 START=$(date +%s)
 
-mkdir -p $WORKING_DIR
-cd $WORKING_DIR
-
-bash Tutorial_quick.sh
+bash $CURRENT_DIR/Tutorial_quick.sh
 
 END=$(date +%s)
 DIFF=$(( $END - $START ))
