@@ -1,3 +1,6 @@
+#! /bin/bash
+set -euo pipefail
+
 export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
 mkdir -p $DATA_DIR
 
