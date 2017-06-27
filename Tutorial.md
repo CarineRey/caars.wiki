@@ -502,11 +502,11 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transcriptome.tsv
 ```
 
-The next step is to run CAARS, and you're done! The CAARS output will be in `$OUTT_DIR/with_draft_transcriptome`.
+The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/with_draft_transcriptome`.
 
 ```
 cd $RUN_DIR
-caars --outdir $OUTT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+caars --outdir $OUT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 
