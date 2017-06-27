@@ -6,7 +6,7 @@ SHARED_DIR=${SHARED_DIR+x}
 export CURRENT_DIR=$TUTO_DIR
 
 cd /opt/caars/
-git pull
+git pull && make
 cd $CURRENT_DIR
 
 if [[ -n "$SHARED_DIR" ]]
