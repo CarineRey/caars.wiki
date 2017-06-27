@@ -10,7 +10,7 @@ mkdir -p rna_seq
 for SRR in SRR636918 SRR636917 SRR636916
 do
 ## Download a subset of the archive $SRR
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 200000 $SRR
+fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 133000 $SRR
 done
 
 cd $DATA_DIR
