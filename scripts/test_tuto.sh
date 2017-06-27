@@ -19,7 +19,7 @@ cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 fi
 
-echo "START Tutorial_quick.sh:"
+echo "START:"
 date
 START=$(date +%s)
 
@@ -27,29 +27,19 @@ export SHARED_DIR=$HOME/test_tuto_quick
 mkdir $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
-
-bash $CURRENT_DIR/Tutorial_quick.sh
-
-END=$(date +%s)
-DIFF=$(( $END - $START ))
-echo "It took $DIFF seconds"
-echo "END Tutorial_quick.sh:"
-date
+time bash $CURRENT_DIR/Tutorial_quick.sh &
 
 
 echo "START Tutorial_byyourself.sh:"
-date
-START=$(date +%s)
-
 export SHARED_DIR=$HOME/test_tuto_byyourself
 mkdir $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
+time bash $CURRENT_DIR/Tutorial_byyourself.sh &
 
-bash $CURRENT_DIR/Tutorial_byyourself.sh
-
+wait
 END=$(date +%s)
 DIFF=$(( $END - $START ))
 echo "It took $DIFF seconds"
-echo "END Tutorial_byyourself.sh:"
+echo "END:"
 date
