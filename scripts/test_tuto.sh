@@ -23,6 +23,11 @@ echo "START Tutorial_quick.sh:"
 date
 START=$(date +%s)
 
+export SHARED_DIR=$HOME/test_tuto_quick
+mkdir $SHARED_DIR
+cd $SHARED_DIR
+echo "SHARED_DIR=$SHARED_DIR"
+
 bash $CURRENT_DIR/Tutorial_quick.sh
 
 END=$(date +%s)
@@ -36,7 +41,12 @@ echo "START Tutorial_byyourself.sh:"
 date
 START=$(date +%s)
 
-bash $CURRENT_DIR/Tutorial_quick.sh
+export SHARED_DIR=$HOME/test_tuto_byyourself
+mkdir $SHARED_DIR
+cd $SHARED_DIR
+echo "SHARED_DIR=$SHARED_DIR"
+
+bash $CURRENT_DIR/Tutorial_byyourself.sh
 
 END=$(date +%s)
 DIFF=$(( $END - $START ))
