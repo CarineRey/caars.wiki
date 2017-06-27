@@ -365,6 +365,7 @@ caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tre
 You can now run CAARS, hurrah! \\o/ This should take several minutes on your machine.
 
 ``` R
+cd $RUN_DIR
 caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
@@ -468,6 +469,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_draft_transc
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_draft_transcriptome`.
 
 ```
+cd $RUN_DIR
 caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
 ```
 
@@ -503,6 +505,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transc
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUTT_DIR/with_draft_transcriptomes`.
 
 ```
+cd $RUN_DIR
 caars --outdir $OUTT_DIR/with_draft_transcriptomes --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
@@ -528,6 +531,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_assisted.tsv
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_assisted`.
 
 ```
+cd $RUN_DIR
 caars --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
@@ -560,6 +564,7 @@ wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
 
 You can then run CAARS:
 ```
+cd $RUN_DIR
 caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
 
