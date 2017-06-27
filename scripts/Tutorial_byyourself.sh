@@ -1,6 +1,10 @@
 #! /bin/bash
 set -euo pipefail
 
+
+echo PERL5LIB byyourself $PERL5LIB
+
+
 export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
 mkdir -p $DATA_DIR
 

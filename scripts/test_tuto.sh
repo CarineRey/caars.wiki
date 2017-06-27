@@ -2,12 +2,10 @@
 
 set -euo pipefail
 
-SHARED_DIR=${SHARED_DIR+x}
+SHARED_DIR=${SHARED_DIR}
 export CURRENT_DIR=$TUTO_DIR
 
-cd /opt/caars/
-git pull && make
-cd $CURRENT_DIR
+echo PERL5LIB test_tuto $PERL5LIB
 
 if [[ -n "$SHARED_DIR" ]]
 then
@@ -23,16 +21,16 @@ echo "START:"
 date
 START=$(date +%s)
 
-export SHARED_DIR=$HOME/test_tuto_quick
-mkdir $SHARED_DIR
+export SHARED_DIR=$SHARED_DIR/test_tuto_quick
+mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_quick.sh &
 
 
 echo "START Tutorial_byyourself.sh:"
-export SHARED_DIR=$HOME/test_tuto_byyourself
-mkdir $SHARED_DIR
+export SHARED_DIR=$SHARED_DIR/../test_tuto_byyourself
+mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_byyourself.sh &
