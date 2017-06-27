@@ -443,20 +443,20 @@ The "basic" tutorial above concerns the typical use of CAARS starting from only 
 
 Yes, you can. If you don't have RNA-Seq data or simply don't want to use it, you can add your own transcriptome to multi-sequence alignments.
 
-For demonstration purposes, you can get such a transcriptome [here](data/draft_transcriptomes.fa) (small fasta file) and put it in `$DATA_DIR`.
+For demonstration purposes, you can get such a transcriptome [here](data/draft_transcriptome.fa) (small fasta file) and put it in `$DATA_DIR`.
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptomes.fa
+wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
 ```
 
-Note that `draft_transcriptomes.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
+Note that `draft_transcriptome.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
 
 Here is the associated sample sheet to this transcriptome (you might have to adapt this to your data). 
 
 id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-CMM	|Mus_musculus	|Homo_sapiens	|-	|-	|-	|-	|yes	| /home/crey/shared/data/draft_transcriptomes.fa	|no
+CMM	|Mus_musculus	|Homo_sapiens	|-	|-	|-	|-	|yes	| /home/crey/shared/data/draft_transcriptome.fa	|no
 
 
 You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome.tsv) and put it in `$DATA_DIR`.
@@ -478,21 +478,21 @@ caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample
 Providing a transcriptome assembly as long as RNA-Seq data will speed up CAARS (compared to only RNA-Seq data) because the assembly process is included within CAARS; this assembly step will thus be bypassed. It will also refine your transcriptome with the help of the RNA-Seq data during the assisted assembly step. 
 
 
-For demonstration purposes, you can get such a transcriptome [here](data/draft_transcriptomes.fa) (small fasta file) and put it in `$DATA_DIR`.
+For demonstration purposes, you can get such a transcriptome [here](data/draft_transcriptome.fa) (small fasta file) and put it in `$DATA_DIR`.
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptomes.fa
+wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
 ```
 
-*If you want your assmbly file to be readable in the* `Docker` *container, it must be in the shared directory (such as* `/home/crey/shared/`*) or a subdirectory of it.* Note that `draft_transcriptomes.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
+*If you want your assmbly file to be readable in the* `Docker` *container, it must be in the shared directory (such as* `/home/crey/shared/`*) or a subdirectory of it.* Note that `draft_transcriptome.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
 
 
 Here is the associated sample sheet to this transcriptome (you might have to adapt this to your data). 
 
 id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---
-CMM	|Mus_musculus	|Homo_sapiens	|-	| /home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptomes.fa	|yes
+CMM	|Mus_musculus	|Homo_sapiens	|-	| /home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| /shared/directory/data/draft_transcriptome.fa	|yes
 
 
 You can copy this table or get it from [here](data/sample_sheet.with_draft_transcriptome.tsv) and put it in `$DATA_DIR`.
@@ -502,11 +502,11 @@ cd $DATA_DIR
 wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transcriptome.tsv
 ```
 
-The next step is to run CAARS, and you're done! The CAARS output will be in `$OUTT_DIR/with_draft_transcriptomes`.
+The next step is to run CAARS, and you're done! The CAARS output will be in `$OUTT_DIR/with_draft_transcriptome`.
 
 ```
 cd $RUN_DIR
-caars --outdir $OUTT_DIR/with_draft_transcriptomes --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+caars --outdir $OUTT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 
