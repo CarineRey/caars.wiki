@@ -1,3 +1,0 @@
-#amalgam
-
-[[Pipelineamalgamuml.png]]
