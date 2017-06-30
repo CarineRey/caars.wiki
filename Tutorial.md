@@ -76,7 +76,7 @@ docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SH
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
 
-If you have this error message: `docker: Got permission denied while trying to connect to the Docker daemon socket [...]`, as a temporary solution, you can use `sudo docker run [...]` to run the failed command as root but to fix this issue you can see [here](https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/).
+*If you get this error message:* `docker: Got permission denied while trying to connect to the Docker daemon socket [...]` *, you can solve it by running `sudo docker run [...]` as a temporary solution. To fix this issue permanently, see [here](https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/).*
 
 
 
