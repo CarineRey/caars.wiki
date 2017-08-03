@@ -386,14 +386,17 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
 * Files:
 
-    1.  `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run.
+    1.  `all_fam.seq2sp.tsv`: map between sequence names and species (for all families). Can be the input of a next CAARS run if you cut the 2 firsts columns (```cut -f 1-2 all_fam.seq2sp.tsv > input_next_run.seq2sp.txt```)
+         * a. Sequence name
+         * b. Species name
+         * c. Gene family name
+         * d. Name of th biggest set of orthologs containing this sequence in this family
+         
 
     2.  `all_fam.orthologs.tsv`: map between all sequence names and their orthologs. A tabular file with 4 columns:
 
          * a. Sequence name
-         * b. Gene family name
-         * c. Closest orthologs of this sequence
-         * d. Biggest set of orthologs containing this sequence
+         * b. Closest orthologs of this sequence
 
     3. `families.txt`: all families us in this CAARS run.
 
@@ -410,7 +413,7 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
     2. `draft_assemblies`: contains draft assemblies, *i. e.* raw sequences and cds for each target species
 
-    3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file) and a table with the annotation by family
+    3. `assembly_results_only_seq`: contains all sequences reconstructed by CAARS (concatenated in a single file for each species) and a table with the annotation by family
 
 *Note that in the* `outdir` *directory another subdirectory is created*: `outdir/_files` *(contains links to files in the *`_caars`* directory). This is not useful for the user.*
 
