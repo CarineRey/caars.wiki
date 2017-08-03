@@ -189,7 +189,7 @@ foreach my $tree (@{$trees}) {
                  my $ref_sp_number = $#ref_uniq_species + 1;                
                  
                  my $status = "D";
-                if ( $sq_f_number > 0 && $sp_number > 2 && $guide_species == 1) {
+                if ( $sq_f_number > 0 && $sp_number > 2 && $guide_species > 1) {
                     $status = "K";
                     my $filename_seq2sp = $output."/Seq2SpTable/".$name.".tsv";
                     open(my $fh_seq2sp, '>', $filename_seq2sp) or die "Could not open file '$filename_seq2sp' $!";

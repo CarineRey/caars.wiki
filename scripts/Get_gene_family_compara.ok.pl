@@ -52,11 +52,14 @@ foreach my $guide (@guide_species_subset) {
     }
 }
 
+
 my @ref_species_subset = split(",", $ref_species_string);
 my $ref_species_number =  @ref_species_subset ;
-print "Ref Species(".$ref_species_number."):\n";
-print "\t- ".join("\n\t- ", @ref_species_subset )."\n";
 
+if (not $ref_species_number == 0) {
+    print "Ref Species(".$ref_species_number."):\n";
+    print "\t- ".join("\n\t- ", @ref_species_subset )."\n";
+}
 
 my @family_subset = split(",", $family_string);
 my $family_number =  @family_subset ;
