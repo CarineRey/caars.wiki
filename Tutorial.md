@@ -434,13 +434,16 @@ Don't worry, your results are on your machine too. They will be in the directory
 
 # 3. Going further with CAARS: playing around with CAARS possibilities
 
-The "basic" tutorial above concerns the typical use of CAARS starting from only RNA-Seq data. However, one can already have an assembly or existing alignments on its local machine. Below are examples of CAARS usage in these cases. We will use the environment and the data already used in the "basic" tutorial above.
+The "basic" tutorial above concerns the typical use of CAARS starting from only RNA-Seq data. However, one can already have an assembly or existing alignments on its local machine. Below are examples of CAARS usage in these cases. We will use the environment and the data already used in the "basic" tutorial above but we will just change the `$OUT_DIR`:
+
+``` R
+export OUT_DIR=$SHARED_DIR/CAARS_dir/output_going_further
+mkdir -p $OUT_DIR
+```
 
 **Of note**: you might already have some files on your computer and you would like to access them from the `Docker` container. These files **must be** in the shared directory (such as `/home/crey/shared/`) or a subdirectory of it. For example, RNA-Seq data would be in  `/home/crey/shared/rna_seq/`, the gene family alignments would be in the directory `/home/crey/shared/gene/family/alignments/`... *If you run CAARS without using* `Docker`*, this is not necesary.*
 
 (Remind that an CAARS command line needs at least 4 arguments that specify the input directories or files: `--sample-sheet`, `--species-tree`, `--alignment-dir` and `--seq2sp-dir`.)
-
-
 
 ### 3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use CAARS?
 
