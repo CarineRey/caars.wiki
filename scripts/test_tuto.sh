@@ -28,6 +28,7 @@ echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_quick.sh &
 
 
+
 echo "START Tutorial_byyourself.sh:"
 export SHARED_DIR=$SHARED_DIR/../test_tuto_byyourself
 mkdir -p $SHARED_DIR
@@ -36,6 +37,7 @@ echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_byyourself.sh &
 
 wait
+
 END=$(date +%s)
 DIFF=$(( $END - $START ))
 echo "It took $DIFF seconds"
