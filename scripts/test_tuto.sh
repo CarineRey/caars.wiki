@@ -26,6 +26,7 @@ mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_quick.sh &
+my_pid_quick=$!
 
 
 
@@ -35,8 +36,11 @@ mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_byyourself.sh &
+my_pid_byyourself=$!
 
-wait
+wait $my_pid_quick
+wait $my_pid_byyourself
+
 
 END=$(date +%s)
 DIFF=$(( $END - $START ))
