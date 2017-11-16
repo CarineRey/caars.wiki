@@ -29,7 +29,7 @@ echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_quick.sh &
 my_pid_quick=$!
 
-
+wait $my_pid_quick
 
 echo "START Tutorial_byyourself.sh:"
 export SHARED_DIR=$ROOT_SHARED_DIR/test_tuto_byyourself
@@ -39,7 +39,7 @@ echo "SHARED_DIR=$SHARED_DIR"
 time bash $CURRENT_DIR/Tutorial_byyourself.sh &
 my_pid_byyourself=$!
 
-wait $my_pid_quick
+
 wait $my_pid_byyourself
 
 END=$(date +%s)
