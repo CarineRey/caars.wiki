@@ -11,8 +11,6 @@ echo "docker_prep_data_cmd" `docker_prep_data_cmd`
 echo "docker_caars_cmd" `docker_caars_cmd`
 
 
-PERL5LIB quick $PERL5LIB
-
 export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
 mkdir -p $DATA_DIR
 cd $DATA_DIR
