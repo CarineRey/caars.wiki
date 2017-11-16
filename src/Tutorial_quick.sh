@@ -16,7 +16,19 @@ mkdir -p $DATA_DIR
 cd $DATA_DIR
 mkdir -p rna_seq
 # download and unzip data in DATA_DIR
+
+echo "ls"
+ls -l
+echo "pwd"
+pwd
+
+
+
 `docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
+
+echo toto
+wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/rna_seq.tar.gz
+
 cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 
