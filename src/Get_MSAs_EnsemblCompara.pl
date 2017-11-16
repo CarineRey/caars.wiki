@@ -103,11 +103,11 @@ my $tree_adaptor = Bio::EnsEMBL::Registry->get_adaptor('Multi','compara','GeneTr
 my $write_output_by_family = 1;
 
 
-my @trees = ();
+my $trees = [];
 my $tree = "";
 if ($all_tree) {
    print "Get all Ensembl gene trees\n";
-   @trees = $tree_adaptor->fetch_all();
+   $trees = $tree_adaptor->fetch_all();
 }
 else
 {   
@@ -115,7 +115,7 @@ else
     foreach my $tree_name (@family_subset) {
         print "\t -".$tree_name."\n";
         $tree = $tree_adaptor->fetch_by_stable_id($tree_name);
-        push @trees, $tree;
+        push ($trees, $tree);
     }
 }
   
@@ -128,7 +128,7 @@ close $fh_list;
 print "Parse:\n";
 
 
-foreach my $tree (@{@trees}) {
+foreach my $tree (@{$trees}) {
     if (not (defined $tree)) {
         next;
     }

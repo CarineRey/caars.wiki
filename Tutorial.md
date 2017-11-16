@@ -53,52 +53,70 @@ mkdir /home/crey/shared/     # whatever directory
 cd /home/crey/shared/ 
 ```
 
-Download the last version (and check update) by running:
+Download the last versions (and check update) by running:
 
 ``` R
 # ON YOUR MACHINE
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
-docker pull carinerey/caars_tuto
+docker pull carinerey/caars
+docker pull carinerey/caars_tuto_prep_data
 ```
 
-We can now start the `Docker` container with the image `carinerey/caars_tuto`, which is the image `carinerey/caars` where we added 2 dependencies needed for this tutorial. (`sratoolkit` and the `Ensembl API`)
+We will now prepare the command lines to use caars throw its docker.
+The image `carinerey/caars` contains CAARS and its dependencies and the image `carinerey/caars_tuto_prep_data` contains 2 dependencies needed for this tutorial (`sratoolkit` and the `Ensembl API`).
 
 ``` R
 # ON YOUR MACHINE
 
-export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker
-# start the docker named carinerey/caars_tuto
+export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker containers
 
-docker run -t -i -e LOCAL_USER_ID=`id -u $USER` -e SHARED_DIR=$SHARED_DIR -v $SHARED_DIR:$SHARED_DIR carinerey/caars_tuto bash 
+function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto_prep_data "
+}
+function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars "
+}
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
 
+
+Now to use CAARS we need only to type (after have been defined `$SHARED_DIR`):
+
+``` R
+# ON YOUR MACHINE
+export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker containers
+`docker_caars_cmd` caars [options]
+```
+For example to get the help message:
+
+``` R
+# ON YOUR MACHINE
+`docker_caars_cmd` caars  -h
+```
+
+
 *If you get this error message:* `docker: Got permission denied while trying to connect to the Docker daemon socket [...]` *, you can solve it by running* `sudo docker run [...]` *as a temporary solution. To fix this issue permanently, see [here](https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/).*
 
-
-
-
 *Please note that* `SHARED_DIR` ***must** contain an absolute path – as we did here. Indeed, CAARS builds links with absolute path. These links will be broken if you don't use the same directory tree*.
-
-
-Great! You just entered the `Docker` container. You can see that the prompter just changed and looks something like `user_CAARS@e3921d1820bf:shared$`. **_All commands that follow will be executed from the terminal in the_** `Docker` **_container._** (To exit the `Docker` container, simply type `exit`.)
-
 
 
 ## 1.2. On your local machine (without Docker)
 
 If you don't want to use `Docker` and prefer to install CAARS from source, follow [these instructions](https://github.com/CarineRey/caars/blob/master/INSTALL.md).
 
-*To follow the tutorial, after install CAARS and its dependencies, you must just have the export the environment variable* `$SHARED_DIR` *.*
+*To follow the tutorial, after install CAARS and its dependencies, you must just have the export the environment variable* `$SHARED_DIR` * and define as null `$CAARS_DOCKER_CMD` and `$PREP_DATA_DOCKER_CMD`*
 
 ``` R
 # ON YOUR MACHINE
 mkdir /home/crey/working_dir/     # whatever directory
 cd /home/crey/working_dir/ 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path to your working directory
+function docker_prep_data_cmd { echo ""
+}
+function docker_caars_cmd { echo ""
+}
+
 ```
 
 # 2. Running CAARS: example on mouse test data
@@ -127,13 +145,13 @@ RNA-Seq data in Amalgam can be from one or multiple model or non-model species a
  To get the test data, simply run in your `Docker` container terminal:
 
 ``` R
- # IN THE DOCKER CONTAINER
+ # ON YOUR MACHINE
 
  export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
  mkdir -p $DATA_DIR
  cd $DATA_DIR
  # download and unzip data in DATA_DIR
- wget https://github.com/CarineRey/caars/wiki/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
+ `docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/rna_seq.tar.gz && tar xvzf rna_seq.tar.gz
 ```
 
  This dataset is just a subset of the SRA `SRR636918` archive. It is much enough for this tutorial. 
@@ -160,7 +178,7 @@ mkdir -p rna_seq
 for SRR in SRR636918 SRR636917 SRR636916
 do
 ## Download a subset of the archive $SRR
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 200000 $SRR
+`docker_prep_data_cmd` fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 200000 $SRR
 done
 ```
 *Note that 2 files will be created for each archive.*
@@ -180,7 +198,7 @@ mkdir -p rna_seq
 for SRR in SRR636918 SRR636917 SRR636916
 do
 ## Download the whole archive $SRR
-fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
+`docker_prep_data_cmd` fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 $SRR
 done
 ```
 #### 2.1.1.2. Rename the RNA-Seq libraries files
@@ -225,7 +243,7 @@ You can copy this example table or get it from [here](data/sample_sheet.tsv) and
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.tsv
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.tsv
 ```
 
 ### 2.1.3. Prepare 2 directories (i) with gene family alignments and (ii) with species-sequence map files
@@ -255,8 +273,8 @@ The fast way to get the subset of families with only sequences from the 13 speci
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/MSA.tar.gz && tar xvzf MSA.tar.gz
-wget https://github.com/CarineRey/caars/wiki/data/Seq2SpTable.tar.gz && tar xvzf Seq2SpTable.tar.gz
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/MSA.tar.gz && tar xvzf MSA.tar.gz
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/Seq2SpTable.tar.gz && tar xvzf Seq2SpTable.tar.gz
 ```
 
 [Next step](#214-prepare-the-species-tree-file)
@@ -282,16 +300,16 @@ The script `Get_MSAs_EnsemblCompara.pl` is available [here](scripts/Get_MSAs_Ens
     
 ``` R
 cd $SCRIPTS_DIR
-wget https://github.com/CarineRey/caars/wiki/scripts/Get_MSAs_EnsemblCompara.pl
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/scripts/Get_MSAs_EnsemblCompara.pl
 
 # To get given families
 cd $DATA_DIR
 
-perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136549  -g "Homo_sapiens" -o $DATA_DIR
+`docker_prep_data_cmd` perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136549  -g "Homo_sapiens" -o $DATA_DIR
 
 # To get all families as in the paper
 
-perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -o $DATA_DIR
+`docker_prep_data_cmd` perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus" -f all  -g "Homo_sapiens" -o $DATA_DIR
 ```
 
 After running this script, 2 directories are created that contain (i) gene family alignements (in `$DATA_DIR/MSA`) and (ii) the sequence-species maps (in `$DATA_DIR/Seq2SpTable`).
@@ -338,7 +356,7 @@ The species tree is available [here](data/species.tree) or run:
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/species.tree
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/species.tree
 ```
 
 ## 2.2. Running CAARS
@@ -354,7 +372,7 @@ export RUN_DIR=$SHARED_DIR/CAARS_dir
 export OUT_DIR=$SHARED_DIR/CAARS_dir/output
 mkdir -p $RUN_DIR $OUT_DIR
 cd $RUN_DIR
-caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
+`docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
 ```
 
 *No error message should appear; if ever this happens, the error messages should guide you towards the problematic input file(s). If the problem persists, please contact me: carine.rey [at] ens-lyon.fr.*
@@ -366,7 +384,7 @@ You can now run CAARS, hurrah! \\o/ This should take several minutes on your mac
 
 ``` R
 cd $RUN_DIR
-caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+`docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 `--mpast` is the most useful CAARS option. It stands for "minimum percentage of alignment on the sister taxon". If set to `50`, all sequences that correspond to a coverage of less than 50% compared to the sister sequence in the gene tree won't be output. This option allows filtering of low quality sequences.
@@ -453,7 +471,7 @@ For demonstration purposes, you can get such a transcriptome [here](data/draft_t
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
+`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
 ```
 
 Note that `draft_transcriptome.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
@@ -469,14 +487,14 @@ You can copy it or get it from [here](data/sample_sheet.only_draft_transcriptome
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_draft_transcriptome.tsv
+`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_draft_transcriptome.tsv
 ```
 
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_draft_transcriptome`.
 
 ```
 cd $RUN_DIR
-caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
+`docker_caars_cmd` caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
 ```
 
 ### 3.2. I want to use CAARS on my RNA-Seq data but I already have a transcriptome: can I use it?
@@ -488,7 +506,7 @@ For demonstration purposes, you can get such a transcriptome [here](data/draft_t
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
+`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
 ```
 
 *If you want your assmbly file to be readable in the* `Docker` *container, it must be in the shared directory (such as* `/home/crey/shared/`*) or a subdirectory of it.* Note that `draft_transcriptome.fa` sequences must be **CDSs**. UTRs will not be trimmed by CAARS.
@@ -505,14 +523,14 @@ You can copy this table or get it from [here](data/sample_sheet.with_draft_trans
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transcriptome.tsv
+`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transcriptome.tsv
 ```
 
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/with_draft_transcriptome`.
 
 ```
 cd $RUN_DIR
-caars --outdir $OUT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+`docker_caars_cmd` caars --outdir $OUT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
 

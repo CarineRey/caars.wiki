@@ -41,7 +41,6 @@ my_pid_byyourself=$!
 wait $my_pid_quick
 wait $my_pid_byyourself
 
-
 END=$(date +%s)
 DIFF=$(( $END - $START ))
 echo "It took $DIFF seconds"
