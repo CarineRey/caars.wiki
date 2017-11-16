@@ -29,12 +29,12 @@ cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 
 cd $DATA_DIR
-`docker_prep_data_cmd`  wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.tsv
+`docker_prep_data_cmd`  wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/sample_sheet.tsv
 
 export SCRIPTS_DIR=$SHARED_DIR/scripts/
 mkdir -p $SCRIPTS_DIR
 cd $SCRIPTS_DIR
-`docker_prep_data_cmd`  wget https://github.com/CarineRey/caars/wiki/src/Get_MSAs_EnsemblCompara.pl
+`docker_prep_data_cmd`  wget https://raw.githubusercontent.com/wiki/CarineRey/caars/src/Get_MSAs_EnsemblCompara.pl
 
 # To get given families
 cd $DATA_DIR
@@ -42,7 +42,7 @@ cd $DATA_DIR
 `docker_prep_data_cmd`  perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136549  -g "Homo_sapiens" -o $DATA_DIR
 
 cd $DATA_DIR
-`docker_prep_data_cmd`  wget https://github.com/CarineRey/caars/wiki/data/species.tree
+`docker_prep_data_cmd`  wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/species.tree
 
 export RUN_DIR=$SHARED_DIR/CAARS_dir
 export OUT_DIR=$SHARED_DIR/CAARS_dir/output
@@ -71,8 +71,8 @@ fi
 export OUT_DIR=$SHARED_DIR/CAARS_dir/output2
 mkdir -p $OUT_DIR
 cd $DATA_DIR
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_draft_transcriptome.tsv
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/draft_transcriptome.fa
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/sample_sheet.only_draft_transcriptome.tsv
 cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/only_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.only_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 
 
@@ -93,8 +93,8 @@ else
 fi
 
 cd $DATA_DIR
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/draft_transcriptome.fa
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.with_draft_transcriptome.tsv
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/draft_transcriptome.fa
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/sample_sheet.with_draft_transcriptome.tsv
 cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/with_draft_transcriptomes --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 
@@ -115,7 +115,7 @@ else
 fi
 
 cd $DATA_DIR
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_assisted.tsv
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/sample_sheet.only_assisted.tsv
 cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 
@@ -136,7 +136,7 @@ else
 fi
 
 cd $DATA_DIR
-`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
+`docker_caars_cmd` wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/sample_sheet.nornaseq.tsv
 cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 
