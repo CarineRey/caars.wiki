@@ -3,11 +3,15 @@ set -euo pipefail
 
 function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto_prep_data "
 }
-function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars "
+function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/$DOCKER_caars "
 }
 
 
-echo PERL5LIB quick $PERL5LIB
+echo "docker_prep_data_cmd" `docker_prep_data_cmd`
+echo "docker_caars_cmd" `docker_caars_cmd`
+
+
+PERL5LIB quick $PERL5LIB
 
 export DATA_DIR=$SHARED_DIR/data/    # create a variable DATA_DIR which contains the path to all input data
 mkdir -p $DATA_DIR

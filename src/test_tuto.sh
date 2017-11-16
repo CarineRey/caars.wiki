@@ -2,10 +2,11 @@
 
 set -euo pipefail
 
-SHARED_DIR=${SHARED_DIR}
-export CURRENT_DIR=$TUTO_DIR
+export DOCKER_caars=$DOCKER_caars
 
-echo PERL5LIB test_tuto $PERL5LIB
+export SHARED_DIR=$PWD
+export ROOT_SHARED_DIR=$PWD
+export CURRENT_DIR=$PWD
 
 if [[ -n "$SHARED_DIR" ]]
 then
@@ -21,7 +22,7 @@ echo "START:"
 date
 START=$(date +%s)
 
-export SHARED_DIR=$SHARED_DIR/test_tuto_quick
+export SHARED_DIR=$ROOT_SHARED_DIR/test_tuto_quick
 mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"
@@ -31,7 +32,7 @@ my_pid_quick=$!
 
 
 echo "START Tutorial_byyourself.sh:"
-export SHARED_DIR=$SHARED_DIR/../test_tuto_byyourself
+export SHARED_DIR=$ROOT_SHARED_DIR/test_tuto_byyourself
 mkdir -p $SHARED_DIR
 cd $SHARED_DIR
 echo "SHARED_DIR=$SHARED_DIR"

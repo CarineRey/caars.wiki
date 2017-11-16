@@ -3,10 +3,12 @@ set -euo pipefail
 
 function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto_prep_data "
 }
-function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars "
+function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/$DOCKER_caars "
 }
 
-echo PERL5LIB byyourself $PERL5LIB
+
+echo "docker_prep_data_cmd" `docker_prep_data_cmd`
+echo "docker_caars_cmd" `docker_caars_cmd`
 
 
 
@@ -32,7 +34,7 @@ cd $DATA_DIR
 export SCRIPTS_DIR=$SHARED_DIR/scripts/
 mkdir -p $SCRIPTS_DIR
 cd $SCRIPTS_DIR
-`docker_prep_data_cmd`  wget https://github.com/CarineRey/caars/wiki/scripts/Get_MSAs_EnsemblCompara.pl
+`docker_prep_data_cmd`  wget https://github.com/CarineRey/caars/wiki/src/Get_MSAs_EnsemblCompara.pl
 
 # To get given families
 cd $DATA_DIR

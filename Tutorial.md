@@ -296,11 +296,11 @@ export SCRIPTS_DIR=$SHARED_DIR/scripts/
 mkdir -p $SCRIPTS_DIR
 ```
 
-The script `Get_MSAs_EnsemblCompara.pl` is available [here](scripts/Get_MSAs_EnsemblCompara.pl).
+The script `Get_MSAs_EnsemblCompara.pl` is available [here](src/Get_MSAs_EnsemblCompara.pl).
     
 ``` R
 cd $SCRIPTS_DIR
-`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/scripts/Get_MSAs_EnsemblCompara.pl
+`docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/src/Get_MSAs_EnsemblCompara.pl
 
 # To get given families
 cd $DATA_DIR
@@ -583,12 +583,12 @@ You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it
 
 ``` R
 cd $DATA_DIR
-wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
+`docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
 ```
 
 You can then run CAARS:
 ```
 cd $RUN_DIR
-caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
+`docker_caars_cmd` caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
 
