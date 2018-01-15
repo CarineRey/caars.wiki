@@ -276,6 +276,7 @@ cd $DATA_DIR
 `docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/MSA.tar.gz && tar xvzf MSA.tar.gz
 `docker_prep_data_cmd` wget https://github.com/CarineRey/caars/wiki/data/Seq2SpTable.tar.gz && tar xvzf Seq2SpTable.tar.gz
 ```
+**Warning:** Alignments must only contain "ATGC-" characters.
 
 [Next step](#214-prepare-the-species-tree-file)
 
