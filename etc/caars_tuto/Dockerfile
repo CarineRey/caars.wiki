@@ -1,4 +1,4 @@
-FROM carinerey/caars
+FROM debian:jessie-slim
 MAINTAINER Carine Rey carine.rey@ens-lyon.org
 
 RUN apt-get clean && apt-get update
@@ -17,3 +17,8 @@ RUN git clone -b bioperl-release-1-6-1 --depth 1 https://github.com/bioperl/biop
     git clone https://github.com/Ensembl/ensembl.git
 
 ENV PERL5LIB /opt/api_ensembl/src/bioperl-live:/opt/api_ensembl/src/ensembl-compara/modules:/opt/api_ensembl/src/ensembl/modules:$PERL5LIB
+
+
+# get wki scripts
+RUN git clone https://github.com/CarineRey/caars.wiki.git /opt/caars_wiki_git
+ENV PATH /opt/caars_wiki_git/src/:$PATH
