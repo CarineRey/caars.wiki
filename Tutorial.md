@@ -542,6 +542,28 @@ cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.with_draft_transcriptome.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
+### 3.3. I want to add new families to my caars runs: is it possible?
+
+This is possible only if you have prepare your data before the first run.
+
+If the content of the `alignment-dir` and/or the `sp2seq-dir` change, CAARS will interpret that as new data.
+
+So to bypass this comportment, you must:
+* put all your families in the use `alignment-dir` and the `sp2seq-dir`
+* use the option `--family-subset` with a file containing the names of the families from the **first** subset
+* add new family names in this previous file
+
+### 3.3. I want to add new species to my caars runs: is it possible?
+
+If you want to add species to a previous caars run you have 
+
+If the content of the `alignment-dir` and/or the `sp2seq-dir` change, CAARS will interpret that as new data.
+
+So to bypass this comportment, you must:
+* put all your families in the use `alignment-dir` and the `sp2seq-dir`
+* use the option `--family-subset` with a file containing the names of the families from the **first** subset
+* add new family names in this previous file
+
 
 ### 3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?
 
