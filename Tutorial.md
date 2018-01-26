@@ -60,18 +60,18 @@ Download the last versions (and check update) by running:
 # the first image download can take several minutes (around 2Go)
 # loading the image the next times should take a few seconds
 docker pull carinerey/caars
-docker pull carinerey/caars_tuto_prep_data
+docker pull carinerey/caars_tuto
 ```
 
 We will now prepare the command lines to use caars throw its docker.
-The image `carinerey/caars` contains CAARS and its dependencies and the image `carinerey/caars_tuto_prep_data` contains 2 dependencies needed for this tutorial (`sratoolkit` and the `Ensembl API`).
+The image `carinerey/caars` contains CAARS and its dependencies and the image `carinerey/caars_tuto` contains 2 dependencies needed for this tutorial (`sratoolkit` and the `Ensembl API`).
 
 ``` R
 # ON YOUR MACHINE
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker containers
 
-function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto_prep_data "
+function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto "
 }
 function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars "
 }
@@ -79,7 +79,6 @@ function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
 # "-e SHARED_DIR=$SHARED_DIR"         exports the variable $SHARED_DIR in Docker container (that we will use later)
 ```
-
 
 Now to use CAARS we need only to type (after have been defined `$SHARED_DIR`):
 
@@ -94,7 +93,6 @@ For example to get the help message:
 # ON YOUR MACHINE
 `docker_caars_cmd` caars  -h
 ```
-
 
 *If you get this error message:* `docker: Got permission denied while trying to connect to the Docker daemon socket [...]` *, you can solve it by running* `sudo docker run [...]` *as a temporary solution. To fix this issue permanently, see [here](https://techoverflow.net/2017/03/01/solving-docker-permission-denied-while-trying-to-connect-to-the-docker-daemon-socket/).*
 
@@ -213,10 +211,11 @@ cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
 
 ### 2.1.2. Prepare the sample sheet file describing RNA-Seq data
 
-This file contains the information describing RNA-Seq data and associates each sample file to some characteristics. This file is composed of 10 tab-delimited columns:
+This file contains the information describing RNA-Seq data and associates each sample file to some characteristics. This file is composed of 11 tab-delimited columns:
 
 1.  **Sample ID:** a unique identifier describing the sample (such as `CMM` for **C**AARS _**M**us_ _**M**usculus_). This will be the prefix of all sequences.
 2.  **Sample species name** (here, `Mus_musculus`)
+3.  **Sample group** defined the belonging of the sample to this group. (All samples of a group will be treated at the same time in the assisted assembly, sample will no be merged see the assisted assembly documentation) (here, `g1`)
 3.  **Reference species name:** Guide species to annotate the sample (if several, separated by comma) (here, `Homo_sapiens`)
 4.   **Path for a SE RNA-Seq file:** `/path/to/my/SE/single.fastq` or `/path/to/my/SE/single.fasta`  (if PE data write: `-`). Format are automatically detected, used extension in `.fasta`, `.fa`, `.fastq` or `.fq`.
 5.   **Path for a left PE RNA-Seq file:** `/path/to/my/PE/data.R1.fastq` or `/path/to/my/PE/data.R1.fasta` (if SE data write: `-`). Format are automatically detected, used extension in `.fasta`, `.fa`, `.fastq` or `.fq`.
@@ -233,9 +232,9 @@ This file contains the information describing RNA-Seq data and associates each s
 
 Here is an example table:
 
-id	|species	|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
----|---|---|---|---|---|---|---|---|---
-CMM	|Mus_musculus	|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
+id	|species	|group | ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
+---|---|---|---|---|---|---|---|---|---|---
+CMM	|Mus_musculus	|g1    |Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|yes	| -	|yes
 
 You can copy this example table or get it from [here](data/sample_sheet.tsv) and put it in `$DATA_DIR`.
 
