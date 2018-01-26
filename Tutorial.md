@@ -20,11 +20,17 @@
             * [2.2.2.2. How to use CAARS results?](#2222-how-to-use-caars-results)
             * [2.2.2.3. I used Docker to run CAARS: can I exit the Docker container without losing my results? Where are the results on my local machine?](#2223-i-used-docker-to-run-CAARS-can-i-exit-the-docker-container-without-losing-my-results-where-are-the-results-on-my-local-machine)
    * [3. Going further with CAARS: playing around with CAARS possibilities](#3-going-further-with-caars-playing-around-with-caars-possibilities)
-      * [3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use CAARS?](#31-i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-caars)
-      * [3.2. I want to use CAARS on my RNA-Seq data but I already have a transcriptome: can I use it?](#32-i-want-to-use-caars-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
-      * [3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#33-i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
-      * [3.4. In CAARS documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#34-in-caars-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
-      * [3.5. I already have multiple-sequence alignments; I want to use CAARS tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#35-i-already-have-multiple-sequence-alignments-i-want-to-use-caars-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
+         * [3.1. I just have a transcriptome assembly and no RNA-Seq data: can I still use CAARS?](#31-i-just-have-a-transcriptome-assembly-and-no-rna-seq-data-can-i-still-use-caars)
+         * [3.2. I want to use CAARS on my RNA-Seq data but I already have a transcriptome: can I use it?](#32-i-want-to-use-caars-on-my-rna-seq-data-but-i-already-have-a-transcriptome-can-i-use-it)
+         * [3.3. I want to add new families to a previous caars run: is it possible?](#33-i-want-to-add-new-families-to-a-previous-caars-run-is-it-possible)
+         * [3.4. I have families with less than 3 species: what can I do with them?](#34-i-have-families-with-less-than-3-species-what-can-i-do-with-them)
+         * [3.5. I want to add new samples in a previous CAARS run: is it possible?](#35-i-want-to-add-new-samples-in-a-previous-caars-run-is-it-possible)
+         * [3.6. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?](#36-i-do-not-want-to-build-a-whole-transcriptome-but-just-use-the-assisted-assembler-for-specific-families-is-it-possible)
+         * [3.7. In CAARS documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?](#37-in-caars-documentation-it-is-said-that-we-can-use-multiple-guide-species-and-rna-seq-data-coming-from-different-species-how-to-do-this)
+         * [3.8. I already have multiple-sequence alignments; I want to use CAARS tools to refine my alignments but I have neither RNA-Seq data nor transcriptome](#38-i-already-have-multiple-sequence-alignments-i-want-to-use-caars-tools-to-refine-my-alignments-but-i-have-neither-rna-seq-data-nor-transcriptome)
+         * [3.9. I have an error with the normalization step.](#39-i-have-an-error-with-the-normalization-step)
+         * [3.10. I have an error.](#310-i-have-an-error)
+
 
 
 ------
