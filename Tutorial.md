@@ -367,7 +367,7 @@ cd $DATA_DIR
 
 Data verification can be useful in order to avoid running CAARS for hours before getting a bug (*e. g.* because of misspelling of a file name).
 
-``` R
+```{sh}
 export RUN_DIR=$SHARED_DIR/CAARS_dir
 export OUT_DIR=$SHARED_DIR/CAARS_dir/output
 mkdir -p $RUN_DIR $OUT_DIR
@@ -552,6 +552,25 @@ So to bypass this comportment, you must:
 * put all your families in the use `alignment-dir` and the `sp2seq-dir`
 * use the option `--family-subset` with a file containing the names of the families from the **first** subset
 * add new family names in this previous file
+
+
+### 3.4. I have families with less than 3 species: what can I do with them?
+
+CAARS can't annotate sequence from a family with less than 3 species because the reconciliation step can't run with less than 3 species.
+
+But sequences in these families contains information useful during the checking of the family belonging of sequences from other families.
+
+The way to keep this information is to keep the families in the CAARS sequence database but don't use it to assembly and annotate sequence. For that you have to use put these families in input of CAARS in the `alignment-dir` and the `sp2seq-dir` but discarding them of the "Usable" families using the `--family-subset`.
+
+To get the  "Usable" families of your `alignment-dir` you can first run CAARS on your data with the option ` --just-parse-input` and look at the file "`UsableFamily.txt`" in the output directory.
+
+Copy this file in your `$DATA_DIR` and use it in your complete CAARS command line using the option `--family-subset`.
+
+```{sh}
+cd $RUN_DIR
+`docker_caars_cmd` caars --outdir $OUT_DIR/with_draft_transcriptome --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
+--family-subset $DATA_DIR/UsableFamily.txt
+```
 
 ### 3.3. I want to add new samples in a previous CAARS run: is it possible?
 
