@@ -628,6 +628,15 @@ cd $RUN_DIR
 ### 3.5. I have an error with the normalization step.
 
 Sometimes, when you use CAARS with several samples, the script running normalization step may have an error due to memory usage because the normalization is one of the first step of the pipeline and all samples will be run at the same time.
--> Try to reduce the available memory and launch again the CAARS command line. Only the samples with an error will be run again.
+
+**->** Try to reduce the available memory and launch again the CAARS command line. Only the samples with an error will be run again.
+
+### 3.5. I have an error.
+
+First, if there is a message error and you can correct it. Correct it and launch again CAARS with the same command line.
+
+Else, try to launch again CAARS with the same command line (Sometimes the error can come from a conflict with one of the numerous step running at the same time.)
+
+If the error persist and you don't understand the error don't hesitate to contact me at carine.rey [at] ens-lyon.fr.
   
 
