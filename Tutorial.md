@@ -572,7 +572,7 @@ cd $RUN_DIR
 --family-subset $DATA_DIR/UsableFamily.txt
 ```
 
-### 3.3. I want to add new samples in a previous CAARS run: is it possible?
+### 3.5. I want to add new samples in a previous CAARS run: is it possible?
 
 If you want to add samples to a previous CAARS run, you have to had a new line per sample in the `sample-sheet`.
 
@@ -586,7 +586,7 @@ CMA|Meriones_auratus	|**g2**|Homo_sapiens,Cavia_porcellus	|-	|/home/crey/shared/
 **To note:** The assisted assembly is run on each family for all samples having the same guide species and the same group at the same time.  So here, if the Mus_musculus has ever run and you don't want to run again the assisted assembly on the Mus_musculus, you have to specify a different group to the Meriones_auratus **g2**, in order to dissociate the assisted assembly for these 2 samples. In this way, CAARS will run independently the assisted assembly on the Meriones_auratus and 
 will reuse the output of the previous run for the Mus_musculus.
 
-### 3.3. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?
+### 3.6. I do not want to build a whole-transcriptome but just use the assisted assembler for specific families: is it possible?
 
 This is possible; it will bypass the standard assembly process. You still need RNA-Seq data. 
 
@@ -599,19 +599,19 @@ CMM	|Mus_musculus	|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_
 
 You can copy it or get this table from [here](data/sample_sheet.only_assisted.tsv) and put it in `$DATA_DIR`
 
-``` R
+```{sh}
 cd $DATA_DIR
 wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.only_assisted.tsv
 ```
 
 The next step is to run CAARS, and you're done! The CAARS output will be in `$OUT_DIR/only_assisted`.
 
-```
+```{sh}
 cd $RUN_DIR
 caars --outdir $OUT_DIR/only_assisted --sample-sheet $DATA_DIR/sample_sheet.only_assisted.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50
 ```
 
-### 3.4. In CAARS documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?
+### 3.7. In CAARS documentation, it is said that we can use multiple guide species and RNA-Seq data coming from different species: how to do this?
 
 Here is an example sample sheet that you can use. The `species` column refers to the RNA-Seq data, and the `ref_species` column to the guide species. To use RNA-Seq data from multiple species as input, you must have as many rows as the species number. Guide species can be different for every input species. Each line is independent from the others, so the options `yes` or `no` in the `run_standard`, `path_assembly` and `run_apytram` columns can be combined.
 
@@ -624,7 +624,7 @@ CTT|Tursiops_truncatus	|Sus_scrofa	|-	|/home/crey/shared/data/rna_seq/Tursiops_t
 
 
 
-### 3.5. I already have multiple-sequence alignments; I want to use CAARS tools to refine my alignments but I have neither RNA-Seq data nor transcriptome
+### 3.8. I already have multiple-sequence alignments; I want to use CAARS tools to refine my alignments but I have neither RNA-Seq data nor transcriptome
 
 You just have to feed CAARS with an empty sample sheet (only column names) and run CAARS as usual (remind that your MSAs must be in a directory specified by the option `--alignment-dir`).
 
@@ -633,24 +633,24 @@ id	|species|group |ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_r
 
 You can copy it or get it from [here](data/sample_sheet.nornaseq.tsv) and put it in $DATA_DIR
 
-``` R
+```{sh}
 cd $DATA_DIR
 `docker_caars_cmd` wget https://github.com/CarineRey/caars/wiki/data/sample_sheet.nornaseq.tsv
 ```
 
 You can then run CAARS:
-```
+```{sh}
 cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
 
-### 3.5. I have an error with the normalization step.
+### 3.9. I have an error with the normalization step.
 
 Sometimes, when you use CAARS with several samples, the script running normalization step may have an error due to memory usage because the normalization is one of the first step of the pipeline and all samples will be run at the same time.
 
 **->** Try to reduce the available memory and launch again the CAARS command line. Only the samples with an error will be run again.
 
-### 3.5. I have an error.
+### 3.10. I have an error.
 
 First, if there is a message error and you can correct it. Correct it and launch again CAARS with the same command line.
 
