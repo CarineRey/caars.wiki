@@ -382,6 +382,15 @@ cd $RUN_DIR
 
 *No error message should appear; if ever this happens, the error messages should guide you towards the problematic input file(s). If the problem persists, please contact me: carine.rey [at] ens-lyon.fr.*
 
+You will find in the output directory some preliminary statistic files:
+
+  1. `DetectedFamilies.txt`
+  2. `FamilyMetadata.txt`
+  3. `SpeciesMetadata.txt`
+  4. `UsableFamilies.txt`
+  5. `UsedFamilies.txt`
+
+See the output description [2.2.2.1](https://github.com/CarineRey/caars/wiki/tutorial#2221-what-are-the-output-files) and the section [3.4](https://github.com/CarineRey/caars/wiki/tutorial#34-i-have-families-with-less-than-3-species-what-can-i-do-with-them) for the meaning and the usage of these files.
 
 #### 2.2.1.2. Second step: run CAARS
 
