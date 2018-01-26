@@ -625,3 +625,9 @@ cd $RUN_DIR
 `docker_caars_cmd` caars --outdir $OUT_DIR/nornaseq --sample-sheet $DATA_DIR/sample_sheet.nornaseq.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5
 ```
 
+### 3.5. I have an error with the normalization step.
+
+Sometimes, when you use CAARS with several samples, the script running normalization step may have an error due to memory usage because the normalization is one of the first step of the pipeline and all samples will be run at the same time.
+-> Try to reduce the available memory and launch again the CAARS command line. Only the samples with an error will be run again.
+  
+
