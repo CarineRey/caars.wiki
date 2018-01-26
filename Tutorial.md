@@ -608,7 +608,7 @@ Here is the sample sheet that you must use (note a `no` in the `run_standard` co
 
 id	|species	|group|ref_species	|path_fastx_single	|path_fastx_left	|path_fastx_right	|orientation	|run_standard	|path_assembly	|run_apytram
 ---|---|---|---|---|---|---|---|---|---|---
-CMM	|Mus_musculus	g1||Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
+CMM	|Mus_musculus	|g1|Homo_sapiens	|-	|/home/crey/shared/data/rna_seq/Mus_musculus_1.fq	|/home/crey/shared/data/rna_seq/Mus_musculus_2.fq	|UP	|no	| -	|no
 
 
 You can copy it or get this table from [here](data/sample_sheet.only_assisted.tsv) and put it in `$DATA_DIR`
