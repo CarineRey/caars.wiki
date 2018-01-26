@@ -415,8 +415,17 @@ In the `outdir` you will find 4 directories and 2 files. **All these directories
 
          * a. Sequence name
          * b. Closest orthologs of this sequence
+   
+    3. `DetectedFamilies.txt` : all families detected in the `alignment-dir`.
+    
+    4. `FamilyMetadata.txt` : Meta data about each detected family (# of sequences and species, and if it is usable in caars).
 
-    3. `families.txt`: all families us in this CAARS run.
+    5. `SpeciesMetadata.txt` : Meta data about each species (# of sequences and families where it is present)
+
+    6. `UsableFamilies.txt` : List of family usable in caars (# de sequences >= 3  and # of species >= 3).
+
+    7. `UsedFamilies.txt`: all families used in this CAARS run (By default, it is all detected families but you can reduce it by using `--family-subset `) 
+
 
 * Directories:
 
