@@ -115,7 +115,7 @@ else
     foreach my $tree_name (@family_subset) {
         print "\t -".$tree_name."\n";
         $tree = $tree_adaptor->fetch_by_stable_id($tree_name);
-        push ($trees, $tree);
+        push (@{$trees}, $tree);
     }
 }
   
