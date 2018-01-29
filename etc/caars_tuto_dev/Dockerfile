@@ -1,10 +1,10 @@
-FROM debian:jessie
+FROM debian:stretch
 MAINTAINER Carine Rey carine.rey@ens-lyon.org
 
 RUN apt-get update &&  apt-get install --no-install-recommends -qy wget \
                         git \
 # Install Ensembl API
-                        perl=5.20.2-3+deb8u9 \
+                        perl \
                         libdbi-perl \
                         liblist-moreutils-perl \
                         libdbd-mysql-perl \

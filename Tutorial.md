@@ -76,9 +76,10 @@ The image `carinerey/caars` contains CAARS and its dependencies and the image `c
 
 export SHARED_DIR=$PWD      # We will use the variable $SHARED_DIR as the path shared by your machine and the docker containers
 
-function docker_prep_data_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars_tuto "
+function docker_prep_data_cmd { echo "docker run --rm -u $UID:$UID -v $SHARED_DIR:$SHARED_DIR -w `pwd` carinerey/caars_tuto_prep_data "
 }
-function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER`  -v $SHARED_DIR:$SHARED_DIR -e CWD=`pwd` carinerey/caars "
+
+function docker_caars_cmd { echo "docker run --rm -e LOCAL_USER_ID=`id -u $USER` -v $SHARED_DIR:$SHARED_DIR -w `pwd` carinerey/caars "
 }
 
 # "-e LOCAL_USER_ID=`id -u $USER`"    will ensure that you have all permissions on files created in the `Docker` container
