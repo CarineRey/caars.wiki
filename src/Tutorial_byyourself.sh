@@ -21,7 +21,7 @@ mkdir -p rna_seq
 for SRR in SRR636918 SRR636917 SRR636916
 do
 ## Download a subset of the archive $SRR
-`docker_prep_data_cmd`  fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 100000 -N 133000 $SRR
+`docker_prep_data_cmd`  fastq-dump --split-files -O rna_seq  --defline-seq  "@\$ac_\$si/\$ri" --defline-qual "+" -M 51 -X 120000 -N 133000 $SRR
 done
 
 cd $DATA_DIR
@@ -54,7 +54,7 @@ echo ENSGT00870000136549 > $DATA_DIR/fam_subset.txt
 `docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
 `docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 --family-subset $DATA_DIR/fam_subset.txt
 
-file=$OUT_DIR/assembly_results_only_seq/CAARS_sequences.seq2sp2fam.txt
+file=$OUT_DIR/all_fam.orthologs.tsv
 if [ -s "$file" ]
 then
     l="`wc -l < $file`"
