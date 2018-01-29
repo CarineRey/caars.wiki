@@ -28,6 +28,7 @@ pwd
 
 echo toto
 wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/rna_seq.tar.gz
+tar xzvf  rna_seq.tar.gz
 
 cat rna_seq/SRR*_1.fastq > rna_seq/Mus_musculus_1.fq
 cat rna_seq/SRR*_2.fastq > rna_seq/Mus_musculus_2.fq
