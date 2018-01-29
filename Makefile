@@ -11,7 +11,7 @@ test_options:
 
 tests:
 	mkdir -p example/tests
-	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d caars_dev:dev_0.2.0 -s $PWD/../../src/
+	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d caars_dev:dev_0.2.0 -s  $(PWD)/../../src/
 
 clean_test1:
 	cd example && (rm -r test1/ || exit 0)
