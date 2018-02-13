@@ -3,15 +3,15 @@ PWD=`pwd`
 
 test_prepdata:
 	mkdir -p example/test1
-	cd example/test1 && bash ../../src/test_tuto.sh -t prep_data -d $(REPO_caars)  -s $(PWD)/../../src/
+	cd example/test1 && bash ../../src/test_tuto.sh -t prep_data -d ${REPO_caars}  -s $(PWD)/../../src/
 
 test_options:
 	mkdir -p example/test2
-	cd example/test2 && bash ../../src/test_tuto.sh -t options_caars -d $(REPO_caars)  -s $(PWD)/../../src/
+	cd example/test2 && bash ../../src/test_tuto.sh -t options_caars -d ${REPO_caars}  -s $(PWD)/../../src/
 
 tests:
 	mkdir -p example/tests
-	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d $(REPO_caars) -s  $(PWD)/../../src/
+	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d ${REPO_caars} -s  $(PWD)/../../src/
 
 clean_test1:
 	cd example && (rm -r test1/ || exit 0)
