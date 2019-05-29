@@ -1,5 +1,6 @@
 
 PWD=`pwd`
+REPO_caars=caars
 
 test_prepdata:
 	mkdir -p example/test1
