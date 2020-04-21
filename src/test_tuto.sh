@@ -13,7 +13,7 @@ while getopts ":d:t:s:" option; do
     case "${option}" in
         d)
             d=${OPTARG}
-            [[ "$d" == "caars" || "$d" == "caars_dev:"* ]] || "$d" == "caars_dev" ] || usage "(d)"
+            [[ "$d" == "caars" || "$d" == "caars_dev:"* ]] || [ "$d" == "caars_dev" ] || usage "(d)"
             ;;
         t)
             t=${OPTARG}

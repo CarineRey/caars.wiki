@@ -1,6 +1,7 @@
 
 PWD=`pwd`
-REPO_caars=caars
+
+REPO_caars := $(if ${REPO_caars},${REPO_caars},caars)
 
 test_prepdata:
 	mkdir -p example/test1
@@ -11,6 +12,7 @@ test_options:
 	cd example/test2 && bash ../../src/test_tuto.sh -t options_caars -d ${REPO_caars}  -s $(PWD)/../../src/
 
 tests:
+	@echo REPO_caars: ${REPO_caars}
 	mkdir -p example/tests
 	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d ${REPO_caars} -s  $(PWD)/../../src/
 
