@@ -12,7 +12,7 @@ test_options:
 	cd example/test2 && bash ../../src/test_tuto.sh -t options_caars -d ${DOCKER_caars}  -s $(PWD)/../../src/
 
 tests:
-	@echo REPO_caars: ${REPO_caars}
+	@echo DOCKER_caars: ${DOCKER_caars}
 	mkdir -p example/tests
 	cd example/tests && bash ../../src/test_tuto.sh -t options_caars_and_prep_data -d ${DOCKER_caars} -s  $(PWD)/../../src/
 
