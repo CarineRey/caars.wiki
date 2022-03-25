@@ -39,7 +39,7 @@ cd $SCRIPTS_DIR
 # To get given families
 cd $DATA_DIR
 
-`docker_prep_data_cmd`  perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136549  -g "Homo_sapiens" -o $DATA_DIR
+`docker_prep_data_cmd`  perl $SCRIPTS_DIR/Get_MSAs_EnsemblCompara.pl -s "Dasypus_novemcinctus,Loxodonta_africana,Sus_scrofa,Ovis_aries,Myotis_lucifugus,Felis_catus,Mustela_putorius_furo,Otolemur_garnettii,Callithrix_jacchus,Homo_sapiens,Oryctolagus_cuniculus,Cavia_porcellus,Ictidomys_tridecemlineatus"  -f ENSGT00550000074800,ENSGT00550000074846,ENSGT00870000136549,ENSGT00940000159119  -g "Homo_sapiens" -o $DATA_DIR
 
 cd $DATA_DIR
 `docker_prep_data_cmd`  wget https://raw.githubusercontent.com/wiki/CarineRey/caars/data/species.tree
@@ -50,6 +50,7 @@ mkdir -p $RUN_DIR $OUT_DIR
 cd $RUN_DIR
 
 echo ENSGT00870000136549 > $DATA_DIR/fam_subset.txt
+echo  ENSGT00940000159119 >> $DATA_DIR/fam_subset.txt
 
 `docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --just-parse-input
 `docker_caars_cmd` caars  --outdir $OUT_DIR --sample-sheet $DATA_DIR/sample_sheet.tsv --species-tree $DATA_DIR/species.tree --alignment-dir $DATA_DIR/MSA --seq2sp-dir $DATA_DIR/Seq2SpTable --np 2 --memory 5 --mpast 50 --family-subset $DATA_DIR/fam_subset.txt
